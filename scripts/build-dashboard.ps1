@@ -29,6 +29,9 @@ $Utf8 = [System.Text.UTF8Encoding]::new($false)
 # ---- UI strings (UTF-8 JSON so this script file itself stays ASCII) ----
 $stringsFile = Join-Path $PSScriptRoot "..\config\dashboard-strings.json"
 $S = [System.IO.File]::ReadAllText($stringsFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+# Chinese junk-line patterns (external so this file stays ASCII), joined for -match
+$ZhNoise = ''
+if ($S.zhNoisePatterns) { $ZhNoise = ($S.zhNoisePatterns -join '|') }
 
 function Escape-Html {
     param([string]$s)
@@ -45,6 +48,93 @@ function Get-PageLinkHtml {
     if (-not $Url) { return '' }
     $icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
     return ('<a class="urllink" href="' + (Escape-Html $Url) + '" target="_blank" rel="noopener" title="' + (Escape-Html $Url) + '">' + $icon + '</a>')
+}
+
+# ---- Chinese display-name helpers ----
+# Sub-page slug -> readable label via ordered slugRules from strings JSON,
+# with a generic fallback (strip host noise, hyphens to spaces, truncate)
+function Get-SlugZh {
+    param([string]$Slug)
+    if (-not $Slug) { return '' }
+    foreach ($r in $S.slugRules) {
+        if ($Slug -match $r[0]) {
+            $out = ($Slug -replace $r[0], $r[1])
+            if ($out.Length -gt 48) { $out = $out.Substring(0, 48) + '...' }
+            return $out
+        }
+    }
+    # generic cleanup: drop common host/extension noise, hyphens to spaces,
+    # then drop a lone tld word (com/net/org/io) left at the end
+    $g = $Slug -replace '^(www|docs|developer|platform)-', '' -replace '-(html|en|zh)$', '' -replace '-', ' ' -replace '\s+(com|net|org|io)$', ''
+    if ($g.Length -gt 40) { $g = $g.Substring(0, 40) + '...' }
+    return $g
+}
+
+# "company/site[/pages]/slug" or "company/site/slug" -> "站点中文名 · 子页中文名"
+function Get-DisplayZh {
+    param([string]$Display)
+    if (-not $Display) { return $Display }
+    $segs = @($Display -split '/')
+    if ($segs.Count -lt 2) { return $Display }
+    $key = ($segs[0] + '/' + $segs[1])
+    $siteZh = $key
+    $siteNamesProp = $S.siteNames.PSObject.Properties[$key]
+    if ($siteNamesProp) { $siteZh = $siteNamesProp.Value }
+    $rest = @()
+    if ($segs.Count -gt 2) { $rest = @($segs[2..($segs.Count - 1)] | Where-Object { $_ -ne 'pages' }) }
+    if ($rest.Count -eq 0) { return $siteZh }
+    return ($siteZh + ' - ' + (Get-SlugZh ($rest -join '-')))
+}
+
+# Translate a brief line's leading English verb phrase to Chinese via zhRules.
+# First matching rule wins; proprietary nouns inside the line stay as-is.
+function Convert-BriefZh {
+    param([string]$Line)
+    if (-not $Line) { return $Line }
+    foreach ($r in $S.zhRules) {
+        if ($Line -match $r[0]) { return ($Line -replace $r[0], $r[1]) }
+    }
+    return $Line
+}
+
+# Pick the most title-like line from an entry's brief for the daily highlights.
+# The highlights block must be 100% Chinese: Pass 1 takes already-Chinese
+# lines; Pass 2 takes English lines ONLY if zhRules translate them into
+# Chinese; Pass 3 falls back to "[tag] Chinese site name". $Seen dedupes
+# across entries of the same company.
+function Select-PointText {
+    param($Entry, [hashtable]$Seen)
+    $noise = '(?i)unavailable in region|manage cookies|all rights reserved|opens in a new window|skip to (main|content)|claude platform docs|claude by anthropic|talk with chatgpt|researchapi|offer ends|^region:|privacy choices|last updated|browser version|make a purchase|\(red\) collection|cyber monday|gift card|apple music free|^animation|^drama|company\s*dec|\u00a9|gifts they|perfect match|holiday|navigation menu|^models? list$|^documentation \|'
+    foreach ($b in $Entry.Brief) {
+        if (-not $b) { continue }
+        if ($b -match '[\u4e00-\u9fff]' -and $b -notmatch $noise -and -not ($ZhNoise -and $b -match $ZhNoise) -and -not $Seen.ContainsKey($b)) { $Seen[$b] = $true; return $b }
+    }
+    foreach ($b in $Entry.Brief) {
+        if (-not $b) { continue }
+        if ($b -match '[\u4e00-\u9fff]') { continue }
+        if ($b -notmatch $noise -and -not $Seen.ContainsKey($b) -and $b.Length -ge 10 -and $b.Length -le 90 -and $b -match ' ') {
+            $zh = Convert-BriefZh $b
+            if ($zh -match '[\u4e00-\u9fff]') { $Seen[$b] = $true; return $zh }
+        }
+    }
+    # Pass 3: categorized Chinese summary - never leaks raw English
+    $tagZhOrder = @('model', 'release', 'newproduct', 'aicommunity', 'aiproduct', 'docs', 'blog', 'event', 'news')
+    $tagZh = ''
+    foreach ($tk in $tagZhOrder) {
+        if (@($Entry.Tags) -contains $tk) { $tagZh = $S.tags.$tk; break }
+    }
+    # first segment of DisplayZh is the mapped Chinese site name (always CJK);
+    # for legacy single-segment displays without a mapping, fall back to the
+    # company display name so no raw slug ever leaks into the highlights
+    $siteZh = (@($Entry.DisplayZh -split ' - '))[0]
+    if ($siteZh -notmatch '[\u4e00-\u9fff]') {
+        $coProp = $S.companyNames.PSObject.Properties[$Entry.Company]
+        if ($coProp) { $siteZh = $coProp.Value }
+    }
+    $txt = ''
+    if ($tagZh) { $txt = '[' + $tagZh + '] ' + $siteZh } else { $txt = $siteZh + ' 内容更新' }
+    if (-not $Seen.ContainsKey($txt)) { $Seen[$txt] = $true; return $txt }
+    return ''
 }
 
 # ---- Rule-based tagging: returns tag keys; display names come from $S.tags ----
@@ -80,8 +170,9 @@ function Get-TagKeys {
 
     if ($AddedText -match '(?i)\b(webinar|summit|conference|workshop|hackathon|GTC|CES)\b') { $t.Add('event') }
 
-    # Marketing/careers noise, ranked last within a day
-    if ($Display -match '(?i)careers|jobs|shopping|deals' -or
+    # Marketing/careers noise + localized mirror pages + font/static assets
+    if ($Display -match '(?i)careers|jobs|shopping|deals|static-media' -or
+        $Display -match '(?i)-(am-et|en-us|zh-tw|ja-jp|ko-kr|de-de|fr-fr|es-es|pt-br|it-it|ru-ru)-' -or
         $AddedText -match '(?i)best time to buy|gaming deals|working at amd') { $t.Add('noise') }
 
     if ($t.Count -eq 0) { $t.Add('news') }
@@ -96,8 +187,12 @@ function Get-Brief {
     $monthRe = '^(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s*\d{4}$'
     foreach ($l in $AddedLines) {
         $t = $l.Trim()
+        # strip markdown heading/hash noise and inline <br> tags
+        $t = $t -replace '^[#*\-_=~`\[\]]+\s*', '' -replace '\s*[#*_=~`]+$', '' -replace '<br\s*/?>', ' ' -replace '\s{2,}', ' '
         if ($t.Length -lt 15 -or $t.Length -gt 170) { continue }
         if ($t -match $monthRe) { continue }
+        # Chinese junk lines (e.g. browser-version banners) come via $ZhNoise
+        if ($ZhNoise -and $t -match $ZhNoise) { continue }
         # Skip pure numbers/dates/garbled lines: need real words (latin or CJK)
         if ($t -notmatch '[A-Za-z]{3}') { if ($t -notmatch '[\u4e00-\u9fff]{4}') { continue } }
         $k = $t.ToLower()
@@ -149,11 +244,15 @@ foreach ($f in $mdFiles) {
         $briefLines = @($S.initialNote)
     }
     else {
-        $briefLines = @(Get-Brief -AddedLines $addedLines)
+        $briefLines = @(Get-Brief -AddedLines $addedLines | ForEach-Object { Convert-BriefZh $_ })
     }
 
+    # company dir from the diff path (reliable even for old-format headers)
+    $companyDir = (($rel -split '\\')[0])
+
     $entries.Add([pscustomobject]@{
-        Date = $date; Display = $display; Url = $url
+        Date = $date; Display = $display; DisplayZh = (Get-DisplayZh $display)
+        Company = $companyDir; Url = $url
         Added = $addedCount; Removed = $removedCount
         Tags = @($tagKeys); Brief = @($briefLines)
         IsInitial = $isInitial; IsSub = $isSub
@@ -208,22 +307,15 @@ $tagColor = @{
     initial = 'tag-initial'; noise = 'tag-noise'
 }
 
-$sb = New-Object System.Text.StringBuilder
-[void]$sb.AppendLine('<!DOCTYPE html>')
-[void]$sb.AppendLine('<html lang="zh-CN">')
-[void]$sb.AppendLine('<head>')
-[void]$sb.AppendLine('<meta charset="utf-8">')
-[void]$sb.AppendLine('<meta name="viewport" content="width=device-width, initial-scale=1">')
-[void]$sb.AppendLine(('<title>' + (Escape-Html $S.title) + '</title>'))
-[void]$sb.AppendLine('<style>')
-[void]$sb.AppendLine(@'
+# Shared page CSS (both index.html and insights.html) - ASCII only
+$css = @'
 body{font-family:"Segoe UI",system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#f2f3f7;margin:0;color:#1f2328}
 header{background:linear-gradient(135deg,#16213e,#0f3460);color:#fff;padding:28px 32px}
 header h1{margin:0 0 6px;font-size:24px}
 header p{margin:0;opacity:.75;font-size:13px}
 .meta{display:flex;gap:18px;margin-top:14px;font-size:13px;opacity:.9}
 .meta b{font-size:18px;font-weight:600}
-.wrap{max-width:1000px;margin:20px auto 60px;padding:0 16px}
+.wrap{max-width:760px;margin:20px auto 60px;padding:0 16px}
 .day{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(15,23,42,.08);margin-bottom:14px;overflow:hidden}
 .day>summary{cursor:pointer;padding:16px 22px;font-size:16px;font-weight:600;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .day>summary::-webkit-details-marker{display:none}
@@ -260,13 +352,59 @@ a.urllink svg{width:14px;height:14px;display:block}
 .brief{margin:8px 0 0 0;padding-left:22px;color:#374151;font-size:13.5px}
 .brief li{margin:4px 0;line-height:1.45}
 .brief.none{list-style:none;padding-left:0;color:#9ca3af;font-style:italic}
+.daypoints{margin:14px 22px 2px;background:#f0f6ff;border:1px solid #dbe8fb;border-radius:10px;padding:12px 16px}
+.dp-title{font-size:13px;font-weight:600;color:#0a5bb5;margin-bottom:8px;letter-spacing:.5px}
+.dp-row{display:flex;gap:10px;font-size:13px;line-height:1.7;margin:3px 0;align-items:baseline}
+.dp-co{flex:0 0 88px;font-weight:600;color:#16213e}
+.dp-items{color:#374151}
+.dp-num{display:inline-block;min-width:20px;color:#0a5bb5;font-weight:600}
+.dp-items .sep{display:inline-block;width:12px}
 .group{border-top:1px solid #eef0f3;padding:10px 22px;background:#fafbfc}
 .group summary{cursor:pointer;font-size:13px;color:#6b7280}
 .group .items{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
 .group .item{font-size:12px;color:#4b5563;background:#eef0f3;padding:2px 8px;border-radius:8px}
 .empty{color:#9ca3af;text-align:center;padding:40px;font-size:14px}
 footer{text-align:center;color:#9ca3af;font-size:12px;padding:20px}
-'@)
+'@
+
+# Tab navigation (shared by both pages): sticky bar below the header, two
+# equal-width tabs filling the whole width
+$cssTabs = @'
+.tabs{position:sticky;top:0;z-index:50;display:flex;background:#fff;border-bottom:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.tab{flex:1;text-align:center;padding:15px 0;font-size:16px;font-weight:500;color:#6b7280;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab:hover{color:#16213e;background:#fafbfc}
+.tab.active{color:#16213e;font-weight:700;border-bottom-color:#16213e}
+'@
+
+# Monthly insights page specific
+$cssIns = @'
+.ins-stats{margin:12px 22px 2px;background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:10px 14px}
+.ins-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ins-chip .n{opacity:.75;font-weight:600}
+.ins-section{margin:14px 22px 2px}
+.ins-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ins-h .t{font-weight:600;font-size:15px;color:#16213e}
+.ins-bullets{margin:0;padding-left:26px;color:#374151;font-size:13px;list-style:disc}
+.ins-bullets li{margin:0 0 16px 0;line-height:1.7}
+.ins-bullets li:last-child{margin-bottom:0}
+.ins-bullets li .p{margin:0 0 7px 0}
+.ins-bullets li .p:last-child{margin-bottom:0}
+.ins-bullets b{color:#1f2328}
+.ins-stats .h{font-size:13px;color:#6b7280;margin-bottom:6px}
+.ins-chip{font-size:12.5px;padding:3px 10px;border-radius:11px;font-weight:500;white-space:nowrap}
+.ins-empty{margin:12px 22px;color:#9ca3af;font-style:italic;font-size:13px}
+'@
+
+$sb = New-Object System.Text.StringBuilder
+[void]$sb.AppendLine('<!DOCTYPE html>')
+[void]$sb.AppendLine('<html lang="zh-CN">')
+[void]$sb.AppendLine('<head>')
+[void]$sb.AppendLine('<meta charset="utf-8">')
+[void]$sb.AppendLine('<meta name="viewport" content="width=device-width, initial-scale=1">')
+[void]$sb.AppendLine(('<title>' + (Escape-Html $S.title) + '</title>'))
+[void]$sb.AppendLine('<style>')
+[void]$sb.AppendLine($css)
+[void]$sb.AppendLine($cssTabs)
 [void]$sb.AppendLine('</style>')
 [void]$sb.AppendLine('</head>')
 [void]$sb.AppendLine('<body>')
@@ -279,6 +417,10 @@ footer{text-align:center;color:#9ca3af;font-size:12px;padding:20px}
 [void]$sb.AppendLine(('<div><b>' + $totalChanges + '</b> ' + (Escape-Html $S.totalChanges) + '</div>'))
 [void]$sb.AppendLine(('<div><b>' + $companySet.Count + '</b> ' + (Escape-Html $S.companies) + '</div>'))
 [void]$sb.AppendLine('</div></header>')
+[void]$sb.AppendLine('<nav class="tabs">')
+[void]$sb.AppendLine(('<a class="tab active" href="index.html">' + (Escape-Html $S.tabDaily) + '</a>'))
+[void]$sb.AppendLine(('<a class="tab" href="insights.html">' + (Escape-Html $S.tabInsights) + '</a>'))
+[void]$sb.AppendLine('</nav>')
 
 [void]$sb.AppendLine('<div class="wrap">')
 
@@ -314,17 +456,59 @@ foreach ($date in $sortedDates) {
     }
     [void]$sb.AppendLine('</summary>')
 
+    # ---- "today's highlights": one Chinese line per company, distilled from
+    # the day's non-noise entries (model/release/newproduct tags first) ----
+    $highlight = @($dayEntries | Where-Object { -not $_.Noise -and -not $_.IsInitial })
+    if ($highlight.Count -gt 0) {
+        $tagRank = @{ model = 0; release = 1; newproduct = 2; aiproduct = 3; aicommunity = 4; docs = 5; blog = 6; event = 7; news = 8 }
+        $byCompany = @{}
+        foreach ($e in $highlight) {
+            if (-not $byCompany.ContainsKey($e.Company)) { $byCompany[$e.Company] = New-Object System.Collections.Generic.List[object] }
+            $byCompany[$e.Company].Add($e)
+        }
+        $coOrder = @($byCompany.Keys | Sort-Object -Property @{ Expression = { -($byCompany[$_][0].Added) } })
+        [void]$sb.AppendLine('<div class="daypoints">')
+        [void]$sb.AppendLine(('<div class="dp-title">' + (Escape-Html $S.dayPointsTitle) + '</div>'))
+        foreach ($co in $coOrder) {
+            $sorted = @($byCompany[$co] | Sort-Object -Property @{ Expression = { $minRank = 9; foreach ($tk in $_.Tags) { if ($tagRank.ContainsKey($tk) -and $tagRank[$tk] -lt $minRank) { $minRank = $tagRank[$tk] } }; $minRank } }, @{ Expression = 'Added'; Descending = $true })
+            $coName = $co
+            $coProp = $S.companyNames.PSObject.Properties[$co]
+            if ($coProp) { $coName = $coProp.Value }
+            $seenPts = @{}
+            $parts = New-Object System.Collections.Generic.List[string]
+            foreach ($e in $sorted) {
+                if ($parts.Count -ge 3) { break }
+                $txt = Select-PointText -Entry $e -Seen $seenPts
+                if (-not $txt) { continue }
+                if ($txt.Length -gt 80) { $txt = $txt.Substring(0, 80) + '...' }
+                $parts.Add($txt)
+            }
+            if ($parts.Count -eq 0) { continue }
+            [void]$sb.AppendLine('<div class="dp-row">')
+            [void]$sb.AppendLine(('<span class="dp-co">' + (Escape-Html $coName) + '</span>'))
+            $numIdx = 0
+            $numHtml = @()
+            foreach ($p in $parts) {
+                $numIdx++
+                $numHtml += (('<span class="dp-num">' + $numIdx + '.</span>' + (Escape-Html $p)))
+            }
+            [void]$sb.AppendLine(('<span class="dp-items">' + ($numHtml -join '<span class="sep"></span>') + '</span>'))
+            [void]$sb.AppendLine('</div>')
+        }
+        [void]$sb.AppendLine('</div>')
+    }
+
     foreach ($e in $changed) {
         [void]$sb.AppendLine(('<div class="site' + ($(if ($e.IsSub) { ' sub' } else { '' })) + '">'))
         [void]$sb.AppendLine('<div class="site-head">')
-        [void]$sb.AppendLine(('<span class="site-name">' + (Escape-Html $e.Display) + '</span>'))
+        [void]$sb.AppendLine(('<span class="site-name" title="' + (Escape-Html $e.Display) + '">' + (Escape-Html $e.DisplayZh) + '</span>'))
         if ($e.IsSub) { [void]$sb.AppendLine(('<span class="tag tag-sub">' + (Escape-Html $S.subpageMark) + '</span>')) }
         foreach ($tk in $e.Tags) {
             if ($tk -eq 'initial') { $label = $S.initialTag } else { $label = $S.tags.$tk }
             [void]$sb.AppendLine(('<span class="tag ' + $tagColor[$tk] + '">' + (Escape-Html $label) + '</span>'))
         }
         if ($e.IsInitial) {
-            [void]$sb.AppendLine('<span class="site-count">baseline</span>')
+            [void]$sb.AppendLine(('<span class="site-count">' + (Escape-Html $S.baselineMark) + '</span>'))
         }
         else {
             [void]$sb.AppendLine(('<span class="site-count">+' + $e.Added + ' / -' + $e.Removed + '</span>'))
@@ -342,7 +526,7 @@ foreach ($date in $sortedDates) {
 
     foreach ($e in $noise) {
         [void]$sb.AppendLine(('<div class="site sub"><div class="site-head">'))
-        [void]$sb.AppendLine(('<span class="site-name">' + (Escape-Html $e.Display) + '</span>'))
+        [void]$sb.AppendLine(('<span class="site-name" title="' + (Escape-Html $e.Display) + '">' + (Escape-Html $e.DisplayZh) + '</span>'))
         if ($e.IsSub) { [void]$sb.AppendLine(('<span class="tag tag-sub">' + (Escape-Html $S.subpageMark) + '</span>')) }
         [void]$sb.AppendLine(('<span class="tag tag-noise">' + (Escape-Html $S.tags.noise) + '</span>'))
         [void]$sb.AppendLine(('<span class="site-count">+' + $e.Added + ' / -' + $e.Removed + '</span>'))
@@ -357,7 +541,11 @@ foreach ($date in $sortedDates) {
         [void]$sb.AppendLine('<div class="items">')
         foreach ($u in $failedNames) {
             $label = $u
-            if ($urlToSite.ContainsKey($u)) { $label = $urlToSite[$u] }
+            if ($urlToSite.ContainsKey($u)) {
+                $label = $urlToSite[$u]
+                $siteProp = $S.siteNames.PSObject.Properties[$urlToSite[$u]]
+                if ($siteProp) { $label = $siteProp.Value }
+            }
             [void]$sb.AppendLine(('<span class="item">' + (Escape-Html $label) + '</span>'))
         }
         [void]$sb.AppendLine('</div></details>')
@@ -391,3 +579,177 @@ if ($sortedDates.Count -eq 0) {
 $htmlFile = Join-Path $OutputRoot 'index.html'
 [System.IO.File]::WriteAllText($htmlFile, $sb.ToString(), $Utf8)
 Write-Output ("Dashboard -> " + $htmlFile)
+
+# ================= 4. Monthly insights page (insights.html) =================
+# Stats are computed from $entries (pages with real changes per month and
+# their tag distribution). Insight bullets are NOT auto-generated: they are
+# written by AI/humans into <OutputRoot>/insights/YYYY-MM.md using
+# "## <tag-key>" sections with "- bullet" lines, and rendered here.
+
+$insTagOrder = @('model', 'release', 'newproduct', 'aicommunity', 'aiproduct', 'docs', 'blog', 'event', 'news', 'noise')
+
+# months that have data (from change entries)
+$insMonths = New-Object System.Collections.Generic.List[string]
+foreach ($e in $entries) {
+    $m = $e.Date.Substring(0, 7)
+    if (-not $insMonths.Contains($m)) { $insMonths.Add($m) }
+}
+# months covered by an insights file but lacking change entries (keep them visible)
+$insDir = Join-Path $OutputRoot 'insights'
+$insightFiles = @{}
+if (Test-Path $insDir) {
+    foreach ($f in @(Get-ChildItem -Path $insDir -Filter '*.md')) {
+        if ($f.BaseName -notmatch '^\d{4}-\d{2}$') { continue }
+        if (-not $insMonths.Contains($f.BaseName)) { $insMonths.Add($f.BaseName) }
+        # parse "## <tag-key>" sections -> list of "- bullet" lines
+        $sections = @{}
+        $cur = ''
+        foreach ($l in [System.IO.File]::ReadAllLines($f.FullName, [System.Text.Encoding]::UTF8)) {
+            if ($l -match '^##\s+(\S+)') {
+                $cur = $Matches[1]
+                if (-not $sections.ContainsKey($cur)) { $sections[$cur] = New-Object System.Collections.Generic.List[string] }
+                continue
+            }
+            if ($l -match '^#\s') { continue }  # month title line
+            if ($cur -and $l -match '^\s*-\s+(.+)$') { $sections[$cur].Add($Matches[1].Trim()) }
+        }
+        $insightFiles[$f.BaseName] = $sections
+    }
+}
+$sortedInsMonths = @($insMonths | Sort-Object -Descending)
+
+# per-month stats: changed pages, companies, tag counts (initial captures excluded)
+$monthStats = @{}
+$totalInsPages = 0
+foreach ($e in $entries) {
+    if ($e.IsInitial) { continue }
+    $m = $e.Date.Substring(0, 7)
+    if (-not $monthStats.ContainsKey($m)) { $monthStats[$m] = @{ Pages = 0; Companies = @{}; Tags = @{} } }
+    $monthStats[$m].Pages++
+    $totalInsPages++
+    $monthStats[$m].Companies[$e.Company] = $true
+    foreach ($tk in $e.Tags) {
+        if ($tk -eq 'initial') { continue }
+        if (-not $monthStats[$m].Tags.ContainsKey($tk)) { $monthStats[$m].Tags[$tk] = 0 }
+        $monthStats[$m].Tags[$tk]++
+    }
+}
+
+$sb2 = New-Object System.Text.StringBuilder
+[void]$sb2.AppendLine('<!DOCTYPE html>')
+[void]$sb2.AppendLine('<html lang="zh-CN">')
+[void]$sb2.AppendLine('<head>')
+[void]$sb2.AppendLine('<meta charset="utf-8">')
+[void]$sb2.AppendLine('<meta name="viewport" content="width=device-width, initial-scale=1">')
+[void]$sb2.AppendLine(('<title>' + (Escape-Html $S.insightsTitle) + '</title>'))
+[void]$sb2.AppendLine('<style>')
+[void]$sb2.AppendLine($css)
+[void]$sb2.AppendLine($cssTabs)
+[void]$sb2.AppendLine($cssIns)
+[void]$sb2.AppendLine('</style>')
+[void]$sb2.AppendLine('</head>')
+[void]$sb2.AppendLine('<body>')
+[void]$sb2.AppendLine('<header>')
+[void]$sb2.AppendLine(('<h1>' + (Escape-Html $S.insightsTitle) + '</h1>'))
+[void]$sb2.AppendLine(('<p>' + (Escape-Html $S.insightsSubtitle) + '</p>'))
+[void]$sb2.AppendLine('<div class="meta">')
+[void]$sb2.AppendLine(('<div><b>' + $sortedInsMonths.Count + '</b> ' + (Escape-Html $S.insightsMetaMonths) + '</div>'))
+[void]$sb2.AppendLine(('<div><b>' + $totalInsPages + '</b> ' + (Escape-Html $S.insightsMetaPages) + '</div>'))
+[void]$sb2.AppendLine('</div></header>')
+[void]$sb2.AppendLine('<nav class="tabs">')
+[void]$sb2.AppendLine(('<a class="tab" href="index.html">' + (Escape-Html $S.tabDaily) + '</a>'))
+[void]$sb2.AppendLine(('<a class="tab active" href="insights.html">' + (Escape-Html $S.tabInsights) + '</a>'))
+[void]$sb2.AppendLine('</nav>')
+[void]$sb2.AppendLine('<div class="wrap">')
+
+$insIdx = 0
+foreach ($m in $sortedInsMonths) {
+    $openAttr = ''
+    if ($insIdx -eq 0) { $openAttr = ' open' }
+    [void]$sb2.AppendLine(('<details class="day"' + $openAttr + '>'))
+    [void]$sb2.AppendLine('<summary>')
+    [void]$sb2.AppendLine('<span class="arrow">&#9654;</span>')
+    [void]$sb2.AppendLine(('<span class="dates">' + $m + '</span>'))
+    if ($monthStats.ContainsKey($m)) {
+        [void]$sb2.AppendLine(('<span class="badge b-changed">' + $monthStats[$m].Pages + ' ' + (Escape-Html $S.monthChangedPages) + '</span>'))
+        [void]$sb2.AppendLine(('<span class="badge b-nochange">' + $monthStats[$m].Companies.Count + ' ' + (Escape-Html $S.monthCompanies) + '</span>'))
+    }
+    [void]$sb2.AppendLine('</summary>')
+
+    # auto-computed tag distribution chips
+    if ($monthStats.ContainsKey($m) -and $monthStats[$m].Tags.Count -gt 0) {
+        [void]$sb2.AppendLine('<div class="ins-stats">')
+        [void]$sb2.AppendLine(('<div class="h">' + (Escape-Html $S.monthTagDistTitle) + '</div>'))
+        [void]$sb2.AppendLine('<div class="ins-chips">')
+        $tagPairs = @($monthStats[$m].Tags.GetEnumerator() | Sort-Object -Property Value -Descending)
+        foreach ($tp in $tagPairs) {
+            $cls = 'tag-news'
+            if ($tagColor.ContainsKey($tp.Key)) { $cls = $tagColor[$tp.Key] }
+            $label = $tp.Key
+            $tagProp = $S.tags.PSObject.Properties[$tp.Key]
+            if ($tagProp) { $label = $tagProp.Value }
+            [void]$sb2.AppendLine(('<span class="ins-chip ' + $cls + '">' + (Escape-Html $label) + ' <span class="n">&times;' + $tp.Value + '</span></span>'))
+        }
+        [void]$sb2.AppendLine('</div></div>')
+    }
+
+    # AI-written insight bullets grouped by tag
+    $hasIns = $false
+    if ($insightFiles.ContainsKey($m)) {
+        $sections = $insightFiles[$m]
+        $orderedKeys = @()
+        foreach ($k in $insTagOrder) { if ($sections.ContainsKey($k) -and $sections[$k].Count -gt 0) { $orderedKeys += $k } }
+        foreach ($k in @($sections.Keys)) { if ($orderedKeys -notcontains $k -and $sections[$k].Count -gt 0) { $orderedKeys += $k } }
+        foreach ($k in $orderedKeys) {
+            $cls = 'tag-news'
+            if ($tagColor.ContainsKey($k)) { $cls = $tagColor[$k] }
+            $label = $k
+            $tagProp = $S.tags.PSObject.Properties[$k]
+            if ($tagProp) { $label = $tagProp.Value }
+            [void]$sb2.AppendLine('<div class="ins-section">')
+            [void]$sb2.AppendLine('<div class="ins-h"><span class="tag ' + $cls + '">' + (Escape-Html $label) + '</span></div>')
+            [void]$sb2.AppendLine('<ul class="ins-bullets">')
+            foreach ($b in $sections[$k]) {
+                $bh = (Escape-Html $b)
+                # render summary/opinion/advice as separate blocks with real
+                # spacing between them (keys externalized via insBoldKeys)
+                $isStructured = $false
+                if ($S.insBoldKeys) {
+                    foreach ($bk in $S.insBoldKeys) { if ($bh.Contains($bk)) { $isStructured = $true; break } }
+                }
+                if ($isStructured) {
+                    foreach ($bk in $S.insBoldKeys) {
+                        $bh = $bh.Replace($bk, '</div><div class="p"><b>' + $bk + '</b>')
+                    }
+                    # drop the leading </div> left by the first key; if any
+                    # plain text precedes the first key, wrap it too
+                    $bh = $bh -replace '^(</div>)+', ''
+                    if (-not $bh.StartsWith('<div class="p">')) { $bh = '<div class="p">' + $bh }
+                    $bh = $bh + '</div>'
+                }
+                [void]$sb2.AppendLine('<li>' + $bh + '</li>')
+            }
+            [void]$sb2.AppendLine('</ul></div>')
+            $hasIns = $true
+        }
+    }
+    if (-not $hasIns) {
+        [void]$sb2.AppendLine(('<div class="ins-empty">' + (Escape-Html $S.monthInsightEmpty) + '</div>'))
+    }
+
+    [void]$sb2.AppendLine('</details>')
+    $insIdx++
+}
+
+if ($sortedInsMonths.Count -eq 0) {
+    [void]$sb2.AppendLine(('<div class="empty">' + (Escape-Html $S.emptyHint) + '</div>'))
+}
+
+[void]$sb2.AppendLine('</div>')
+[void]$sb2.AppendLine(('<footer>' + (Escape-Html $S.generatedAt) + ': ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '</footer>'))
+[void]$sb2.AppendLine('</body>')
+[void]$sb2.AppendLine('</html>')
+
+$insFile = Join-Path $OutputRoot 'insights.html'
+[System.IO.File]::WriteAllText($insFile, $sb2.ToString(), $Utf8)
+Write-Output ("Insights  -> " + $insFile)

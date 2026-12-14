@@ -220,13 +220,15 @@ schtasks /query /tn "DevSiteCrawler-Daily" /v /fo list
 - 完全无变化的站点不出现在汇总里
 - 全英文输出，避免 PowerShell 5 在中文环境下编码问题
 
-### 可视化看板 `index.html`
+### 可视化看板 `index.html`（全中文）
 
 每次爬取结束后（summary 生成之后）自动由 `build-dashboard.ps1` 重建，纯静态无 JS 依赖，浏览器直接打开即可：
 
 - **按日期倒序**：最新日期置顶，当日有真实更新的页面排在前面（按新增行数降序），噪音类条目排最后
+- **今日要点**：每日详情块顶部按公司聚合的中文要点总结，每家公司提炼最多 3 条最有价值的更新（模型更新/发版类优先），过滤导航残留、页脚、营销噪音与重复行；保证全中文——可翻译的英文标题经 `zhRules` 译为中文，无法翻译的自动退化为「[标签] + 中文站点名」摘要，不出现裸英文标题
 - **每日折叠分组**：最新一天默认展开，其余日期默认收起；每组 summary 行显示"N 个页面有更新 / N 无变化 / N 失败"
-- **变更摘要**：从 diff 的 Added lines 自动蒸馏出最多 5 条有意义的标题级条目（过滤日期行、超短/超长噪音行）；首次抓取的子页显示基线提示
+- **全中文站点名**：站点名与子页名均转中文（如"NVIDIA 开发者门户 - 博客：xxx"），悬停可查看原始英文标识
+- **变更摘要中文化**：从 diff 的 Added lines 蒸馏出的标题级条目自动做规则式翻译（"发布：/弃用：/新增：/现已可用：/教程：如何 …"等），专有名词保留原文；首次抓取的子页显示基线提示
 - **分类标签**（规则式，基于路径/URL/新增行关键词自动匹配）：
   - `最新博客`：路径含 blog
   - `产品发版`：新增行含 release/hotfix/released
@@ -240,8 +242,24 @@ schtasks /query /tn "DevSiteCrawler-Daily" /v /fo list
 - **页面直达图标**：每条变更右侧外部链接图标（↗），点击新标签页打开原始页面；旁边 "Diff →" 链接查看本地差异文件
 - **Diff 直达链接**：每条变更可跳转对应的 changes/*.md
 - **无变化/失败分组**：每日底部折叠展示，默认收起不占篇幅
-- 所有中文文案外置于 `config/dashboard-strings.json`（脚本本体保持 ASCII，规避 PS5 中文编码问题）
+- 所有中文文案外置于 `config/dashboard-strings.json`（脚本本体保持 ASCII，规避 PS5 中文编码问题），其中包含：
+  - `siteNames`：站点名中文映射（`company/site` → 中文名）
+  - `slugRules`：子页 slug → 中文标签的有序正则规则（如 `developer-nvidia-com-blog-xxx` → `博客：xxx`），未命中的走通用清理（去域名前缀/后缀、连字符转空格）
+  - `zhRules`：英文标题行 → 中文的有序翻译规则（动词短语前置翻译，专有名词保留）
+  - `companyNames` / 标签文案 / 今日要点标题等
+  - 新增站点或发现翻译不理想时，直接往对应规则表追加条目即可（靠前的规则优先）
 - 手动重建：`powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\build-dashboard.ps1`
+
+### 月度洞察页 `insights.html`（全中文）
+
+与每日看板同源重建（顶部 tab 互相切换），按月份聚合展示趋势总结：
+
+- **月度统计（自动）**：每月卡片显示"N 个页面有变更 / N 家厂商"徽章 + 标签分布 chips（模型更新 ×N、文档改版 ×N…，按数量降序），从当日 changes 数据实时计算，无需人工维护
+- **洞察内容（AI 撰写）**：前瞻性 bullet 按标签分组，主题贴向生态社区发展方向、AI 时代 UI 改版趋势、Agent 时代信息获取方式；**不是脚本自动生成**，由 AI/人工写入 `dev-site-crawls/insights/YYYY-MM.md` 后重建看板即可显示
+- 洞察文件格式：`## <tag-key>`（如 `## model`、`## aicommunity`，与 dashboard-strings.json 的 tags 键一致）分段，段内每行 `- 中文要点`；未知 key 原样显示，渲染顺序按 model → release → newproduct → aicommunity → aiproduct → docs → blog → event → news
+- **条目撰写规范**：每条按「摘要：…观点：…建议：…」三段结构成文（事实概括 → 趋势判断 → 行动建议），纯中文表达、避免中英夹杂（产品名等专有名词可保留原文）；「摘要：」「观点：」「建议：」三个关键词在页面上自动加粗（关键词表 `insBoldKeys` 外置于 strings）
+- 无洞察文件的月份显示统计 + "撰写中"提示；月度页面相关文案（标题/副标题/徽章）外置于 `dashboard-strings.json`
+- 每月月初值得让 AI 阅读上月 summary 与 changes 后撰写/更新 `insights/YYYY-MM.md`，再跑一次 `build-dashboard.ps1`
 
 ## 注意事项
 
