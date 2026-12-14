@@ -5,12 +5,22 @@
 # PowerShell 5 compatible (ASCII-only comments, no backtick continuations)
 
 param(
-    [string]$ConfigPath = (Join-Path $PSScriptRoot "..\config\sites.json"),
-    [string]$OutputRoot = (Join-Path $PSScriptRoot "..\..\..\..\dev-site-crawls"),
+    [string]$ConfigPath = (Join-Path $PSScriptRoot "../config/sites.json"),
+    [string]$OutputRoot = (Join-Path $PSScriptRoot "../../../../dev-site-crawls"),
     [switch]$Verbose
 )
 
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+# Platform flags: Windows PowerShell 5 = Desktop edition (Windows only);
+# pwsh 7 exposes $IsWindows / $IsMacOS / $IsLinux. Forward-slash relative
+# paths above work on every platform (Windows accepts '/' too).
+$IsWin = ($PSVersionTable.PSEdition -eq 'Desktop') -or $IsWindows
+
+# TLS 1.2 for legacy Windows PowerShell; .NET Core negotiates by itself.
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
+
+# .NET Core ships without GB18030 unless the code-pages provider is
+# registered (needed by the mojibake fallback in Get-PageContent).
+try { [System.Text.Encoding]::RegisterProvider([System.Text.CodePagesEncodingProvider]::Instance) } catch { }
 
 if (-not (Test-Path $ConfigPath)) {
     Write-Error "Config not found: $ConfigPath"
@@ -74,9 +84,14 @@ function Get-PageContent {
                 $body = [System.Text.Encoding]::UTF8.GetString($bytes)
                 $badUtf8 = ([regex]::Matches($body, ([string][char]0xFFFD))).Count
                 if ($badUtf8 -gt 10) {
-                    $gbBody = [System.Text.Encoding]::GetEncoding('GB18030').GetString($bytes)
-                    $badGb = ([regex]::Matches($gbBody, ([string][char]0xFFFD))).Count
-                    if ($badGb -lt $badUtf8) { $body = $gbBody }
+                    # GetEncoding('GB18030') may be unavailable on some
+                    # .NET Core builds; degrade to the UTF-8 result then.
+                    $gbBody = $null
+                    try { $gbBody = [System.Text.Encoding]::GetEncoding('GB18030').GetString($bytes) } catch { }
+                    if ($gbBody) {
+                        $badGb = ([regex]::Matches($gbBody, ([string][char]0xFFFD))).Count
+                        if ($badGb -lt $badUtf8) { $body = $gbBody }
+                    }
                 }
                 if ($body.Length -gt 0 -and $body[0] -eq [char]0xFEFF) { $body = $body.Substring(1) }
                 if ($body.Trim().Length -gt 0) { return $body }
@@ -150,22 +165,37 @@ function Get-Diff {
 }
 
 # Locate a headless-capable Chromium browser (Edge ships with Windows 10/11,
-# Chrome is the fallback). Cached at script scope.
+# Chrome is the fallback; macOS uses the .app bundles, Linux resolves via
+# well-known command names on PATH). Cached at script scope.
 function Find-BrowserPath {
     $candidates = New-Object System.Collections.Generic.List[string]
-    if (${env:ProgramFiles(x86)}) {
-        $candidates.Add((Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'))
-        $candidates.Add((Join-Path ${env:ProgramFiles(x86)} 'Google\Chrome\Application\chrome.exe'))
+    if ($IsWin) {
+        if (${env:ProgramFiles(x86)}) {
+            $candidates.Add((Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'))
+            $candidates.Add((Join-Path ${env:ProgramFiles(x86)} 'Google\Chrome\Application\chrome.exe'))
+        }
+        if ($env:ProgramFiles) {
+            $candidates.Add((Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe'))
+            $candidates.Add((Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'))
+        }
+        if ($env:LOCALAPPDATA) {
+            $candidates.Add((Join-Path $env:LOCALAPPDATA 'Google\Chrome\Application\chrome.exe'))
+        }
     }
-    if ($env:ProgramFiles) {
-        $candidates.Add((Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe'))
-        $candidates.Add((Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'))
+    elseif ($IsMacOS) {
+        $candidates.Add('/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge')
+        $candidates.Add('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
     }
-    if ($env:LOCALAPPDATA) {
-        $candidates.Add((Join-Path $env:LOCALAPPDATA 'Google\Chrome\Application\chrome.exe'))
+    else {
+        foreach ($n in @('microsoft-edge', 'microsoft-edge-stable', 'msedge', 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser')) {
+            try {
+                $cmd = Get-Command $n -ErrorAction Stop
+                if ($cmd -and $cmd.Source) { $candidates.Add($cmd.Source) }
+            } catch { }
+        }
     }
     foreach ($c in $candidates) {
-        if (Test-Path $c) { return $c }
+        if ($c -and (Test-Path $c)) { return $c }
     }
     return $null
 }
@@ -180,14 +210,35 @@ function Take-Screenshot {
         return $false
     }
     if (Test-Path $OutPng) { Remove-Item $OutPng -Force }
-    $profileDir = Join-Path $env:TEMP 'devsite-shot-profile'
-    $argLine = '--headless --disable-gpu --hide-scrollbars --user-data-dir="' + $profileDir + '" --screenshot="' + $OutPng + '" --window-size=1280,2400 --virtual-time-budget=10000 "' + $Url + '"'
-    try {
-        Start-Process -FilePath $script:BrowserExe -ArgumentList $argLine -WindowStyle Hidden -Wait | Out-Null
+    # GetTempPath() works everywhere ($env:TEMP is Windows-only)
+    $profileDir = Join-Path ([System.IO.Path]::GetTempPath()) 'devsite-shot-profile'
+    if ($IsWin) {
+        $argLine = '--headless --disable-gpu --hide-scrollbars --user-data-dir="' + $profileDir + '" --screenshot="' + $OutPng + '" --window-size=1280,2400 --virtual-time-budget=10000 "' + $Url + '"'
+        try {
+            Start-Process -FilePath $script:BrowserExe -ArgumentList $argLine -WindowStyle Hidden -Wait | Out-Null
+        }
+        catch {
+            Write-Log "  WARN screenshot failed: $($_.Exception.Message)"
+            return $false
+        }
     }
-    catch {
-        Write-Log "  WARN screenshot failed: $($_.Exception.Message)"
-        return $false
+    else {
+        # Unix (pwsh): pass an array (pwsh auto-quotes spaces); a single
+        # pre-quoted string would arrive as ONE argv entry and break Chrome.
+        # -WindowStyle is not supported outside Windows.
+        $shotArgs = @('--headless', '--disable-gpu', '--hide-scrollbars',
+            ('--user-data-dir=' + $profileDir), ('--screenshot=' + $OutPng),
+            '--window-size=1280,2400', '--virtual-time-budget=10000')
+        # Chromium refuses --headless as root without disabling the sandbox
+        if (-not $IsMacOS -and [Environment]::UserName -eq 'root') { $shotArgs += '--no-sandbox' }
+        $shotArgs += $Url
+        try {
+            Start-Process -FilePath $script:BrowserExe -ArgumentList $shotArgs -Wait | Out-Null
+        }
+        catch {
+            Write-Log "  WARN screenshot failed: $($_.Exception.Message)"
+            return $false
+        }
     }
     if ((Test-Path $OutPng) -and ((Get-Item $OutPng).Length -gt 0)) {
         Write-Log "  -> screenshot -> $OutPng"
@@ -384,12 +435,15 @@ function Process-Page {
 # Keep the OS awake for the whole crawl. Without this, Windows treats the
 # long network waits as idle time and sleeps mid-crawl, freezing fetches
 # for hours (seen on 2026-12-09: 20-min crawl stretched to 8h).
-# ES_CONTINUOUS(0x80000000) | ES_SYSTEM_REQUIRED(0x00000001); display may
-# still turn off. Cleared at the end of the script.
-try {
-    Add-Type -Namespace Win32 -Name Power -MemberDefinition '[DllImport("kernel32.dll", SetLastError = true)] public static extern uint SetThreadExecutionState(uint esFlags);' -ErrorAction Stop
-    [void][Win32.Power]::SetThreadExecutionState(0x80000001)
-} catch { }
+# Windows: ES_CONTINUOUS(0x80000000) | ES_SYSTEM_REQUIRED(0x00000001); display
+# may still turn off. Cleared at the end of the script.
+# macOS/Linux: the crawl.sh launcher handles this via caffeinate / systemd-inhibit.
+if ($IsWin) {
+    try {
+        Add-Type -Namespace Win32 -Name Power -MemberDefinition '[DllImport("kernel32.dll", SetLastError = true)] public static extern uint SetThreadExecutionState(uint esFlags);' -ErrorAction Stop
+        [void][Win32.Power]::SetThreadExecutionState(0x80000001)
+    } catch { }
+}
 
 Write-Log "==== Crawl start: $now ===="
 Write-Log "Config: $ConfigPath"
@@ -487,7 +541,7 @@ Write-Log "==== Crawl done: OK=$($stats.OK) FAIL=$($stats.FAIL) CHANGED=$($stats
 
 # Retention: drop snapshots older than 60 days (diffs and latest.md are kept)
 $cutoff = (Get-Date).AddDays(-60).ToString('yyyy-MM-dd')
-$oldSnaps = Get-ChildItem -Path $OutputRoot -Recurse -Filter '*.md' | Where-Object { $_.FullName -match '\\snapshots\\' -and $_.BaseName -lt $cutoff }
+$oldSnaps = Get-ChildItem -Path $OutputRoot -Recurse -Filter '*.md' | Where-Object { $_.FullName -match '[/\\]snapshots[/\\]' -and $_.BaseName -lt $cutoff }
 $removedSnaps = 0
 foreach ($s in $oldSnaps) {
     Remove-Item -Path $s.FullName -Force
@@ -581,5 +635,5 @@ catch {
 }
 
 # Re-enable normal sleep behavior (ES_CONTINUOUS alone clears the request)
-try { [void][Win32.Power]::SetThreadExecutionState(0x80000000) } catch { }
+if ($IsWin) { try { [void][Win32.Power]::SetThreadExecutionState(0x80000000) } catch { } }
 Write-Log ''

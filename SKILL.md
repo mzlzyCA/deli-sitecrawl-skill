@@ -23,10 +23,13 @@ description: "每日定时爬取 10 家厂商开发者门户的 What's New / Rel
 │   ├── sites.json                    # 站点配置（公司、URL、提取规则）
 │   └── dashboard-strings.json        # 看板中文文案（外置避免 PS5 编码问题）
 └── scripts/
-    ├── crawl.ps1                     # 主爬取脚本（PowerShell 5 兼容）
-    ├── build-dashboard.ps1           # 爬取结束后自动重建 HTML 看板
+    ├── crawl.ps1                     # 主爬取脚本（PowerShell 5 + 7 跨平台）
+    ├── build-dashboard.ps1           # 爬取结束后自动重建 HTML 看板（跨平台）
+    ├── crawl.sh                      # macOS/Linux 启动包装（定位 pwsh + 防休眠）
     ├── install-task.ps1              # 注册 Windows 任务计划
-    └── uninstall-task.ps1            # 卸载 Windows 任务计划
+    ├── uninstall-task.ps1            # 卸载 Windows 任务计划
+    ├── install-task.sh               # 注册 macOS LaunchAgent / Linux crontab
+    └── uninstall-task.sh             # 卸载 macOS/Linux 定时任务
 
 dev-site-crawls/                       # 数据输出根目录（运行时自动创建）
 ├── index.html                         # 可视化看板（每次爬取后自动重建）
@@ -55,9 +58,20 @@ dev-site-crawls/                       # 数据输出根目录（运行时自动
 └── openai/
 ```
 
+## 平台支持
+
+| 平台 | 运行时 | 定时器 | 防休眠 | 截图浏览器 |
+|------|--------|--------|--------|-----------|
+| Windows | 内置 PowerShell 5 | 任务计划 02:00 | SetThreadExecutionState | Edge / Chrome |
+| macOS | 需装 PowerShell 7（`brew install --cask powershell`） | LaunchAgent 02:00（睡眠错过唤醒后补跑） | caffeinate -is | Edge / Chrome for Mac |
+| Linux | 需装 PowerShell 7（aka.ms/powershell） | 用户 crontab 02:00（关机错过不补跑） | systemd-inhibit（best-effort） | google-chrome / chromium 等（root 下自动加 --no-sandbox） |
+| iOS | 不支持（手机 OS 无法运行定时脚本） | - | - | - |
+
+脚本本体（crawl.ps1 / build-dashboard.ps1）双平台兼容：默认路径用 `/`（Windows 也接受）、GB18030 回退解码在 .NET Core 上先注册 CodePages 提供器、路径正则同时匹配 `\` 与 `/`、防休眠与截图按 `$IsWin / $IsMacOS` 分支处理。
+
 ## 默认执行时间
 
-每天 02:00 由 Windows 任务计划程序触发 `crawl.ps1`。
+每天 02:00 触发：Windows 由任务计划程序触发 `crawl.ps1`；macOS/Linux 由 `install-task.sh` 注册的 LaunchAgent / crontab 触发 `crawl.sh`（再由它拉起 pwsh 运行 crawl.ps1）。
 
 任务计划已开启防漏抓设置（2026-11-14/15 曾因机器睡眠漏抓）：
 
@@ -133,6 +147,21 @@ powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\i
 ```powershell
 powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\uninstall-task.ps1
 ```
+
+### macOS / Linux
+
+```sh
+# 手动跑一次（自动定位 pwsh，macOS 用 caffeinate / Linux 用 systemd-inhibit 防休眠）
+sh .trae/skills/dev-site-crawler/scripts/crawl.sh
+
+# 注册定时任务（macOS: LaunchAgent / Linux: crontab，默认 02:00，可传参改时间）
+sh .trae/skills/dev-site-crawler/scripts/install-task.sh        # 或: install-task.sh 03:30
+
+# 卸载定时任务
+sh .trae/skills/dev-site-crawler/scripts/uninstall-task.sh
+```
+
+前置条件：安装 PowerShell 7 —— macOS `brew install --cask powershell`；Linux 参考 https://aka.ms/powershell（apt / dnf / snap / tar.gz）。
 
 ### 查看任务状态
 
@@ -263,8 +292,8 @@ schtasks /query /tn "DevSiteCrawler-Daily" /v /fo list
 
 ## 注意事项
 
-- PowerShell 5 兼容（不依赖 PS 7 特性）
-- 启用 TLS 1.2 以避免部分站点握手失败
+- 跨平台：Windows 用内置 PowerShell 5 即可；macOS/Linux 需 PowerShell 7（pwsh）。脚本不依赖任一版本独有特性
+- 启用 TLS 1.2 以避免部分站点握手失败（.NET Core 自行协商，该行等效空操作）
 - User-Agent 使用桌面 Chrome UA（部分站点对非常规 UA 返回 403/空响应）
 - 抓取超时 60 秒，网络异常或空响应自动重试 1 次，仍失败则记 ERROR 日志跳过，不中断其他站点
 - 部分站点（如 Apple Developer）可能依赖 JS 渲染，抓到的是初始 HTML，仅做 best-effort

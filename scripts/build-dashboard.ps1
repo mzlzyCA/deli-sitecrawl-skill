@@ -18,7 +18,7 @@
 # config/dashboard-strings.json and are read with explicit UTF-8 decoding).
 
 param(
-    [string]$OutputRoot = (Join-Path $PSScriptRoot "..\..\..\..\dev-site-crawls")
+    [string]$OutputRoot = (Join-Path $PSScriptRoot "../../../../dev-site-crawls")
 )
 
 $ErrorActionPreference = 'Stop'
@@ -27,7 +27,7 @@ $OutputRoot = (Resolve-Path $OutputRoot).Path
 $Utf8 = [System.Text.UTF8Encoding]::new($false)
 
 # ---- UI strings (UTF-8 JSON so this script file itself stays ASCII) ----
-$stringsFile = Join-Path $PSScriptRoot "..\config\dashboard-strings.json"
+$stringsFile = Join-Path $PSScriptRoot "../config/dashboard-strings.json"
 $S = [System.IO.File]::ReadAllText($stringsFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 # Chinese junk-line patterns (external so this file stays ASCII), joined for -match
 $ZhNoise = ''
@@ -206,16 +206,18 @@ function Get-Brief {
 
 # ================= 1. Collect change entries from changes/*.md =================
 $entries = New-Object System.Collections.Generic.List[object]
-$mdFiles = @(Get-ChildItem -Path $OutputRoot -Recurse -Filter '*.md' | Where-Object { $_.FullName -match '\\changes\\' })
+$mdFiles = @(Get-ChildItem -Path $OutputRoot -Recurse -Filter '*.md' | Where-Object { $_.FullName -match '[/\\]changes[/\\]' })
 foreach ($f in $mdFiles) {
     $rel = $f.FullName.Substring($OutputRoot.Length + 1)
     $date = $f.BaseName
     if ($date -notmatch '^\d{4}-\d{2}-\d{2}$') { continue }
-    $siteRel = $rel -replace '\\changes\\[^\\]+\.md$', ''
-    $isSub = ($siteRel -match '\\pages\\')
+    # Normalize separators once: Windows yields '\', Unix yields '/'
+    $rel = $rel -replace '\\', '/'
+    $siteRel = $rel -replace '/changes/[^/]+\.md$', ''
+    $isSub = ($siteRel -match '/pages/')
 
     $raw = [System.IO.File]::ReadAllText($f.FullName, [System.Text.Encoding]::UTF8)
-    $display = $siteRel -replace '\\', '/'
+    $display = $siteRel
     $url = ''
     $addedCount = 0
     $removedCount = 0
@@ -248,7 +250,7 @@ foreach ($f in $mdFiles) {
     }
 
     # company dir from the diff path (reliable even for old-format headers)
-    $companyDir = (($rel -split '\\')[0])
+    $companyDir = (($rel -split '/')[0])
 
     $entries.Add([pscustomobject]@{
         Date = $date; Display = $display; DisplayZh = (Get-DisplayZh $display)
@@ -257,7 +259,7 @@ foreach ($f in $mdFiles) {
         Tags = @($tagKeys); Brief = @($briefLines)
         IsInitial = $isInitial; IsSub = $isSub
         Noise = (@($tagKeys) -contains 'noise')
-        DiffRel = ($rel -replace '\\', '/')
+        DiffRel = $rel
     })
 }
 
