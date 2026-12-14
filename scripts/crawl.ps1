@@ -381,6 +381,16 @@ function Process-Page {
 
 # ========== Main ==========
 
+# Keep the OS awake for the whole crawl. Without this, Windows treats the
+# long network waits as idle time and sleeps mid-crawl, freezing fetches
+# for hours (seen on 2026-12-09: 20-min crawl stretched to 8h).
+# ES_CONTINUOUS(0x80000000) | ES_SYSTEM_REQUIRED(0x00000001); display may
+# still turn off. Cleared at the end of the script.
+try {
+    Add-Type -Namespace Win32 -Name Power -MemberDefinition '[DllImport("kernel32.dll", SetLastError = true)] public static extern uint SetThreadExecutionState(uint esFlags);' -ErrorAction Stop
+    [void][Win32.Power]::SetThreadExecutionState(0x80000001)
+} catch { }
+
 Write-Log "==== Crawl start: $now ===="
 Write-Log "Config: $ConfigPath"
 Write-Log "Output: $OutputRoot"
@@ -569,4 +579,7 @@ try {
 catch {
     Write-Log "WARN: dashboard rebuild failed: $($_.Exception.Message)"
 }
+
+# Re-enable normal sleep behavior (ES_CONTINUOUS alone clears the request)
+try { [void][Win32.Power]::SetThreadExecutionState(0x80000000) } catch { }
 Write-Log ''
