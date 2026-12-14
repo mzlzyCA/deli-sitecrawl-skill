@@ -4,8 +4,8 @@
 # top; within a day, pages with real changes come first (noise entries last),
 # then a collapsed "failed" group and a collapsed "no change" group. Only the
 # newest day is expanded by default. Each change entry gets rule-based tags
-# (blog / release / new product / docs / AI / event / ...) and a short bullet
-# brief distilled from the added lines of its diff file.
+# (tag definitions are fully user-configurable in dashboard-strings.json) and
+# a short bullet brief distilled from the added lines of its diff file.
 #
 # Data sources:
 #   <OutputRoot>/<company>/<site>[/pages/<slug>]/changes/YYYY-MM-DD.md   (diffs)
@@ -32,6 +32,28 @@ $S = [System.IO.File]::ReadAllText($stringsFile, [System.Text.Encoding]::UTF8) |
 # Chinese junk-line patterns (external so this file stays ASCII), joined for -match
 $ZhNoise = ''
 if ($S.zhNoisePatterns) { $ZhNoise = ($S.zhNoisePatterns -join '|') }
+
+# ---- Tag engine: definitions live in dashboard-strings.json "tags" (ordered
+# array of {key,name,match[],added[],minAdded,group}). Array order IS the
+# priority order (display tag, daily sorting, insights rendering). Users
+# add/remove/reorder tags purely by editing that JSON; this script never
+# hardcodes tag rules. "match" regexes run against "Display Url" text,
+# "added" regexes against the joined added-lines text, "minAdded" fires when
+# the added-line count reaches the value, "group" makes same-group tags
+# mutually exclusive (first hit in array order wins). ----
+$tagDefs = @($S.tags)
+$tagName = @{}
+$tagClass = @{}
+$tagKeysOrdered = @()
+foreach ($td in $tagDefs) {
+    $k = [string]$td.key
+    if (-not $k) { continue }
+    $tagName[$k] = [string]$td.name
+    $tagClass[$k] = 'tag-' + ($k -replace '[^a-z0-9-]', '')
+    $tagKeysOrdered += $k
+}
+$fallbackTagKey = ''
+if ($S.fallbackTag) { $fallbackTagKey = [string]$S.fallbackTag }
 
 function Escape-Html {
     param([string]$s)
@@ -118,10 +140,10 @@ function Select-PointText {
         }
     }
     # Pass 3: categorized Chinese summary - never leaks raw English
-    $tagZhOrder = @('model', 'release', 'newproduct', 'aicommunity', 'aiproduct', 'docs', 'blog', 'event', 'news')
+    # (tag priority = config tags array order)
     $tagZh = ''
-    foreach ($tk in $tagZhOrder) {
-        if (@($Entry.Tags) -contains $tk) { $tagZh = $S.tags.$tk; break }
+    foreach ($tk in $tagKeysOrdered) {
+        if (@($Entry.Tags) -contains $tk) { $tagZh = $tagName[$tk]; break }
     }
     # first segment of DisplayZh is the mapped Chinese site name (always CJK);
     # for legacy single-segment displays without a mapping, fall back to the
@@ -137,45 +159,36 @@ function Select-PointText {
     return ''
 }
 
-# ---- Rule-based tagging: returns tag keys; display names come from $S.tags ----
+# ---- Rule-based tagging: returns tag keys; ALL rules come from $S.tags ----
 function Get-TagKeys {
     param([string]$Display, [string]$Url, [string]$AddedText, [int]$AddedCount, [bool]$IsInitial)
     $t = New-Object System.Collections.Generic.List[string]
     if ($IsInitial) { $t.Add('initial') }
 
     $pathText = "$Display $Url"
-    if ($pathText -match '(?i)blog') { $t.Add('blog') }
-
-    if ($AddedText -match '(?i)\b(release notes?|released|hotfix|patch notes)\b' -or
-        $AddedText -match '(?i)\b(CUDA|ROCm|cuDNN|CANN|TensorRT|DevKit)\s+\d' -or
-        $AddedText -match '(?i)\bversion\s+v?\d') { $t.Add('release') }
-
-    if ($AddedText -match '(?i)\b(announc\w*|introduc\w*|launch\w*|now available|generally available)\b' -or
-        $AddedText -match '(?i)\bnew\s+(product|tool|sdk|platform|service|feature)\b') { $t.Add('newproduct') }
-
-    # Docs-site hosts or bulk index changes count as documentation churn
-    if ($Url -match '(?i)://docs?\.|/document|/docs/|/overview' -or $AddedCount -ge 40) { $t.Add('docs') }
-
-    # Model updates: named model releases/deprecations & model catalog changes
-    if ($AddedText -match '(?i)\b(Llama|Gemini|DeepSeek|Qwen|Mistral|Mixtral|Kimi|Grok)[ -]?\d' -or
-        $AddedText -match '(?i)\bClaude\s+(\w+\s+)?\d|\b(chat)?gpt\b|\bo[134]\b' -or
-        $AddedText -match '(?i)\b(LLM|checkpoint|model weights)s?\s+(releas\w+|updat\w+|available|version)' -or
-        $AddedText -match '(?i)\b(new|added|latest|updated?|available|released?|launch\w*|deprecat\w*|retir\w*|sunset|introduc\w*|announc\w*)\s+(a\s+|an\s+|the\s+)?(new\s+|foundation\s+|language\s+|vision\s+|multimodal\s+|embedding\s+|text-to-image\s+|video\s+)?(AI\s+)?models?\b' -or
-        $AddedText -match '(?i)(deprecat\w+|retir\w+|sunset).{0,40}\bmodels?\b' -or
-        $AddedText -match '(?i)\bmodels?\s+(list|catalog|names?|pricing)\b') { $t.Add('model') }
-    # Community AI capabilities developers can use: MCP, agents, retrieval/RAG, tool calling
-    elseif ($AddedText -match '(?i)\bMCP\b|model context protocol|\bagents?\b|agentic|tool\s?(use|calling)|function calling|\bRAG\b|retrieval|vector (search|database)|knowledge base|plugins?\b') { $t.Add('aicommunity') }
-    # AI products: AI platform/infra stack & GPU AI features (NIM, TensorRT, Megatron, DLSS ...)
-    elseif ($AddedText -match '(?i)\b(AI|LLM|NIM|inference|multimodal|Riva|NeMo|TAO|Megatron|Cosmos|TensorRT|transformer|fine-tun\w*|embedd\w*|machine learning|Copilot|DLSS|G-Assist)\b') { $t.Add('aiproduct') }
-
-    if ($AddedText -match '(?i)\b(webinar|summit|conference|workshop|hackathon|GTC|CES)\b') { $t.Add('event') }
-
-    # Marketing/careers noise + localized mirror pages + font/static assets
-    if ($Display -match '(?i)careers|jobs|shopping|deals|static-media' -or
-        $Display -match '(?i)-(am-et|en-us|zh-tw|ja-jp|ko-kr|de-de|fr-fr|es-es|pt-br|it-it|ru-ru)-' -or
-        $AddedText -match '(?i)best time to buy|gaming deals|working at amd') { $t.Add('noise') }
-
-    if ($t.Count -eq 0) { $t.Add('news') }
+    $groupHit = @{}
+    foreach ($td in $tagDefs) {
+        $k = [string]$td.key
+        if (-not $k) { continue }
+        $g = ''
+        if ($td.group) { $g = [string]$td.group }
+        if ($g -and $groupHit.ContainsKey($g)) { continue }
+        $hit = $false
+        if ($td.match) {
+            foreach ($m in @($td.match)) { if ($m -and $pathText -match [string]$m) { $hit = $true; break } }
+        }
+        if (-not $hit -and $td.added) {
+            foreach ($a in @($td.added)) { if ($a -and $AddedText -match [string]$a) { $hit = $true; break } }
+        }
+        if (-not $hit -and $td.minAdded) {
+            if ($AddedCount -ge [int]$td.minAdded) { $hit = $true }
+        }
+        if ($hit) {
+            $t.Add($k)
+            if ($g) { $groupHit[$g] = $true }
+        }
+    }
+    if ($t.Count -eq 0 -and $fallbackTagKey) { $t.Add($fallbackTagKey) }
     return $t
 }
 
@@ -302,12 +315,41 @@ foreach ($e in $entries) {
     $companySet[(($e.DiffRel -split '/')[0])] = $true
 }
 
-$tagColor = @{
-    blog = 'tag-blog'; release = 'tag-release'; newproduct = 'tag-newproduct'
-    docs = 'tag-docs'; model = 'tag-model'; aicommunity = 'tag-aicommunity'
-    aiproduct = 'tag-aiproduct'; event = 'tag-event'; news = 'tag-news'
-    initial = 'tag-initial'; noise = 'tag-noise'
+# ---- Tag colors: known keys keep their tuned palette; user-added keys cycle
+# through a preset pool by config order. CSS is generated per run so every tag
+# in dashboard-strings.json (default, added or renamed) renders with its own
+# color automatically - no hardcoded per-tag CSS in this file. ----
+$tagColorMap = @{
+    model      = @('#fde2ec', '#be1867')
+    release    = @('#ffe9d6', '#b35900')
+    newproduct = @('#f3e8ff', '#7c3aed')
+    aicommunity= @('#e4f8d8', '#2e7d32')
+    aiproduct  = @('#cffafe', '#0e7490')
+    docs       = @('#d9f2ee', '#0d7a68')
+    blog       = @('#e3f0ff', '#0a5bb5')
+    event      = @('#fff3c4', '#8a6d00')
+    news       = @('#ede7f6', '#5e35b1')
+    noise      = @('#f0f0f0', '#9ca3af')
 }
+$extraPalette = @(
+    @('#e0f2fe', '#0369a1'), @('#fef3c7', '#92400e'), @('#dcfce7', '#15803d'),
+    @('#fae8ff', '#86198f'), @('#e0e7ff', '#3730a3'), @('#cffadf', '#065f46'),
+    @('#ffe4e6', '#9f1239'), @('#ecfeff', '#155e75'), @('#ede9fe', '#5b21b6'),
+    @('#f0fdfa', '#0f766e')
+)
+$tagCss = New-Object System.Text.StringBuilder
+$extraIdx = 0
+foreach ($k in $tagKeysOrdered) {
+    $c = $tagColorMap[$k]
+    if (-not $c) { $c = $extraPalette[$extraIdx % $extraPalette.Count]; $extraIdx++ }
+    [void]$tagCss.AppendLine('.' + $tagClass[$k] + '{background:' + $c[0] + ';color:' + $c[1] + '}')
+}
+# built-in UI marks (not part of the configurable tags array)
+[void]$tagCss.AppendLine('.tag-initial{background:#e8e8e8;color:#555}')
+[void]$tagCss.AppendLine('.tag-sub{background:#f0f4ff;color:#64748b;border:1px solid #e2e8f0}')
+# neutral fallback for keys that no longer have a definition (e.g. stale
+# "## <key>" sections in an old insights/*.md)
+[void]$tagCss.AppendLine('.tag-fallback{background:#eef0f3;color:#4b5563}')
 
 # Shared page CSS (both index.html and insights.html) - ASCII only
 $css = @'
@@ -334,18 +376,6 @@ header p{margin:0;opacity:.75;font-size:13px}
 .site-name{font-weight:600;font-size:14.5px;color:#16213e}
 .site-count{font-size:12.5px;color:#6b7280}
 .tag{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11.5px;font-weight:500;white-space:nowrap}
-.tag-blog{background:#e3f0ff;color:#0a5bb5}
-.tag-release{background:#ffe9d6;color:#b35900}
-.tag-newproduct{background:#f3e8ff;color:#7c3aed}
-.tag-docs{background:#d9f2ee;color:#0d7a68}
-.tag-aicommunity{background:#e4f8d8;color:#2e7d32}
-.tag-aiproduct{background:#cffafe;color:#0e7490}
-.tag-model{background:#fde2ec;color:#be1867}
-.tag-event{background:#fff3c4;color:#8a6d00}
-.tag-news{background:#ede7f6;color:#5e35b1}
-.tag-initial{background:#e8e8e8;color:#555}
-.tag-noise{background:#f0f0f0;color:#9ca3af}
-.tag-sub{background:#f0f4ff;color:#64748b;border:1px solid #e2e8f0}
 a.difflink{font-size:12px;color:#0a5bb5;text-decoration:none;margin-left:8px;white-space:nowrap}
 a.difflink:hover{text-decoration:underline}
 a.urllink{display:inline-flex;align-items:center;margin-left:auto;color:#8a94a3;text-decoration:none;line-height:1}
@@ -407,6 +437,7 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine('<style>')
 [void]$sb.AppendLine($css)
 [void]$sb.AppendLine($cssTabs)
+[void]$sb.AppendLine($tagCss)
 [void]$sb.AppendLine('</style>')
 [void]$sb.AppendLine('</head>')
 [void]$sb.AppendLine('<body>')
@@ -459,10 +490,14 @@ foreach ($date in $sortedDates) {
     [void]$sb.AppendLine('</summary>')
 
     # ---- "today's highlights": one Chinese line per company, distilled from
-    # the day's non-noise entries (model/release/newproduct tags first) ----
+    # the day's non-noise entries (higher-priority tags first) ----
     $highlight = @($dayEntries | Where-Object { -not $_.Noise -and -not $_.IsInitial })
     if ($highlight.Count -gt 0) {
-        $tagRank = @{ model = 0; release = 1; newproduct = 2; aiproduct = 3; aicommunity = 4; docs = 5; blog = 6; event = 7; news = 8 }
+        # tag priority = position in the config tags array
+        $tagRank = @{}
+        $rankIdx = 0
+        foreach ($k in $tagKeysOrdered) { $tagRank[$k] = $rankIdx; $rankIdx++ }
+        $tagRankCount = $tagRank.Count + 1
         $byCompany = @{}
         foreach ($e in $highlight) {
             if (-not $byCompany.ContainsKey($e.Company)) { $byCompany[$e.Company] = New-Object System.Collections.Generic.List[object] }
@@ -472,7 +507,7 @@ foreach ($date in $sortedDates) {
         [void]$sb.AppendLine('<div class="daypoints">')
         [void]$sb.AppendLine(('<div class="dp-title">' + (Escape-Html $S.dayPointsTitle) + '</div>'))
         foreach ($co in $coOrder) {
-            $sorted = @($byCompany[$co] | Sort-Object -Property @{ Expression = { $minRank = 9; foreach ($tk in $_.Tags) { if ($tagRank.ContainsKey($tk) -and $tagRank[$tk] -lt $minRank) { $minRank = $tagRank[$tk] } }; $minRank } }, @{ Expression = 'Added'; Descending = $true })
+            $sorted = @($byCompany[$co] | Sort-Object -Property @{ Expression = { $minRank = $tagRankCount; foreach ($tk in $_.Tags) { if ($tagRank.ContainsKey($tk) -and $tagRank[$tk] -lt $minRank) { $minRank = $tagRank[$tk] } }; $minRank } }, @{ Expression = 'Added'; Descending = $true })
             $coName = $co
             $coProp = $S.companyNames.PSObject.Properties[$co]
             if ($coProp) { $coName = $coProp.Value }
@@ -506,8 +541,14 @@ foreach ($date in $sortedDates) {
         [void]$sb.AppendLine(('<span class="site-name" title="' + (Escape-Html $e.Display) + '">' + (Escape-Html $e.DisplayZh) + '</span>'))
         if ($e.IsSub) { [void]$sb.AppendLine(('<span class="tag tag-sub">' + (Escape-Html $S.subpageMark) + '</span>')) }
         foreach ($tk in $e.Tags) {
-            if ($tk -eq 'initial') { $label = $S.initialTag } else { $label = $S.tags.$tk }
-            [void]$sb.AppendLine(('<span class="tag ' + $tagColor[$tk] + '">' + (Escape-Html $label) + '</span>'))
+            if ($tk -eq 'initial') { $label = $S.initialTag; $cls = 'tag-initial' }
+            else {
+                $label = $tagName[$tk]
+                if (-not $label) { $label = $tk }
+                $cls = $tagClass[$tk]
+                if (-not $cls) { $cls = 'tag-fallback' }
+            }
+            [void]$sb.AppendLine(('<span class="tag ' + $cls + '">' + (Escape-Html $label) + '</span>'))
         }
         if ($e.IsInitial) {
             [void]$sb.AppendLine(('<span class="site-count">' + (Escape-Html $S.baselineMark) + '</span>'))
@@ -530,7 +571,11 @@ foreach ($date in $sortedDates) {
         [void]$sb.AppendLine(('<div class="site sub"><div class="site-head">'))
         [void]$sb.AppendLine(('<span class="site-name" title="' + (Escape-Html $e.Display) + '">' + (Escape-Html $e.DisplayZh) + '</span>'))
         if ($e.IsSub) { [void]$sb.AppendLine(('<span class="tag tag-sub">' + (Escape-Html $S.subpageMark) + '</span>')) }
-        [void]$sb.AppendLine(('<span class="tag tag-noise">' + (Escape-Html $S.tags.noise) + '</span>'))
+        $noiseCls = $tagClass['noise']
+        if (-not $noiseCls) { $noiseCls = 'tag-fallback' }
+        $noiseLabel = $tagName['noise']
+        if (-not $noiseLabel) { $noiseLabel = 'noise' }
+        [void]$sb.AppendLine(('<span class="tag ' + $noiseCls + '">' + (Escape-Html $noiseLabel) + '</span>'))
         [void]$sb.AppendLine(('<span class="site-count">+' + $e.Added + ' / -' + $e.Removed + '</span>'))
         [void]$sb.AppendLine((Get-PageLinkHtml $e.Url))
         [void]$sb.AppendLine(('<a class="difflink" href="' + (Escape-Html $e.DiffRel) + '">' + (Escape-Html $S.viewDiff) + ' &rarr;</a>'))
@@ -588,7 +633,7 @@ Write-Output ("Dashboard -> " + $htmlFile)
 # written by AI/humans into <OutputRoot>/insights/YYYY-MM.md using
 # "## <tag-key>" sections with "- bullet" lines, and rendered here.
 
-$insTagOrder = @('model', 'release', 'newproduct', 'aicommunity', 'aiproduct', 'docs', 'blog', 'event', 'news', 'noise')
+$insTagOrder = $tagKeysOrdered
 
 # months that have data (from change entries)
 $insMonths = New-Object System.Collections.Generic.List[string]
@@ -648,6 +693,7 @@ $sb2 = New-Object System.Text.StringBuilder
 [void]$sb2.AppendLine($css)
 [void]$sb2.AppendLine($cssTabs)
 [void]$sb2.AppendLine($cssIns)
+[void]$sb2.AppendLine($tagCss)
 [void]$sb2.AppendLine('</style>')
 [void]$sb2.AppendLine('</head>')
 [void]$sb2.AppendLine('<body>')
@@ -685,11 +731,10 @@ foreach ($m in $sortedInsMonths) {
         [void]$sb2.AppendLine('<div class="ins-chips">')
         $tagPairs = @($monthStats[$m].Tags.GetEnumerator() | Sort-Object -Property Value -Descending)
         foreach ($tp in $tagPairs) {
-            $cls = 'tag-news'
-            if ($tagColor.ContainsKey($tp.Key)) { $cls = $tagColor[$tp.Key] }
-            $label = $tp.Key
-            $tagProp = $S.tags.PSObject.Properties[$tp.Key]
-            if ($tagProp) { $label = $tagProp.Value }
+            $cls = $tagClass[$tp.Key]
+            if (-not $cls) { $cls = 'tag-fallback' }
+            $label = $tagName[$tp.Key]
+            if (-not $label) { $label = $tp.Key }
             [void]$sb2.AppendLine(('<span class="ins-chip ' + $cls + '">' + (Escape-Html $label) + ' <span class="n">&times;' + $tp.Value + '</span></span>'))
         }
         [void]$sb2.AppendLine('</div></div>')
@@ -703,11 +748,10 @@ foreach ($m in $sortedInsMonths) {
         foreach ($k in $insTagOrder) { if ($sections.ContainsKey($k) -and $sections[$k].Count -gt 0) { $orderedKeys += $k } }
         foreach ($k in @($sections.Keys)) { if ($orderedKeys -notcontains $k -and $sections[$k].Count -gt 0) { $orderedKeys += $k } }
         foreach ($k in $orderedKeys) {
-            $cls = 'tag-news'
-            if ($tagColor.ContainsKey($k)) { $cls = $tagColor[$k] }
-            $label = $k
-            $tagProp = $S.tags.PSObject.Properties[$k]
-            if ($tagProp) { $label = $tagProp.Value }
+            $cls = $tagClass[$k]
+            if (-not $cls) { $cls = 'tag-fallback' }
+            $label = $tagName[$k]
+            if (-not $label) { $label = $k }
             [void]$sb2.AppendLine('<div class="ins-section">')
             [void]$sb2.AppendLine('<div class="ins-h"><span class="tag ' + $cls + '">' + (Escape-Html $label) + '</span></div>')
             [void]$sb2.AppendLine('<ul class="ins-bullets">')

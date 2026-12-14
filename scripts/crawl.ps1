@@ -452,6 +452,17 @@ Write-Log "Output: $OutputRoot"
 $config = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
 Write-Log "Loaded $($config.sites.Count) sites"
 
+# Empty by design: this skill ships NO default vendor list. Guide the user to
+# config/sites.json where they add the portals they want to track themselves.
+if (-not $config.sites -or @($config.sites).Count -eq 0) {
+    Write-Log "ERROR: no sites configured."
+    Write-Log "  Edit the sites.json next to this script and add your target portals to the"
+    Write-Log "  'sites' array, e.g. (copy an entry from the '_example' array and adjust):"
+    Write-Log "    { `"company`": `"acme`", `"name`": `"whats-new`", `"url`": `"https://developer.acme.com/whats-new`", `"crawl`": true, `"maxPages`": 6, `"scope`": `"host`" }"
+    Write-Log "  See the skill's SKILL.md 'Customize' section for details."
+    exit 1
+}
+
 $script:BrowserExe = Find-BrowserPath
 if ($script:BrowserExe) {
     Write-Log "Screenshot browser: $script:BrowserExe"
