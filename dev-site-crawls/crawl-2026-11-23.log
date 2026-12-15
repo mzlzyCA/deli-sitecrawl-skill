@@ -1,0 +1,42 @@
+[2026-11-23 03:29:09] ==== Crawl start: 2026-11-23_03-29-09 ====
+[2026-11-23 03:29:09] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-23 03:29:09] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-23 03:29:09] Loaded 16 sites
+[2026-11-23 03:29:09] Screenshot browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[2026-11-23 03:29:09] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-23 03:29:12]   -> no change [nvidia/developer]
+[2026-11-23 03:29:12]   crawl mode (host scope): 41 in-scope links found, crawling up to 8
+[2026-11-23 03:29:15]   -> no change [nvidia/developer/developer-nvidia-com-ai-apps-for-rtx-pcs]
+[2026-11-23 03:29:18]   -> no change [nvidia/developer/developer-nvidia-com-blog-build-tool-calling-parsers-in-rust-with-ai-a]
+[2026-11-23 03:29:20]   -> no change [nvidia/developer/developer-nvidia-com-blog-build-training-ready-physical-ai-datasets-wi]
+[2026-11-23 03:29:22]   -> no change [nvidia/developer/developer-nvidia-com-blog-faster-scientific-simulations-with-new-fp64-]
+[2026-11-23 03:29:27]   -> no change [nvidia/developer/developer-nvidia-com-blog-keep-distributed-training-running-with-autom]
+[2026-11-23 03:29:29]   -> no change [nvidia/developer/developer-nvidia-com-blog-memory-enforced-gpu-sharing-in-kubernetes-wi]
+[2026-11-23 03:29:31]   -> no change [nvidia/developer/developer-nvidia-com-blog-reducing-rollout-bottlenecks-in-reinforcemen]
+[2026-11-23 03:29:34]   -> no change [nvidia/developer/developer-nvidia-com-blog-run-gpu-powered-black-hole-interferometry-wi]
+[2026-11-23 03:29:34] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-23 03:29:35]   -> no change [nvidia/cudnn]
+[2026-11-23 03:29:35]   crawl mode (host scope): 11 in-scope links found, crawling up to 4
+[2026-11-23 03:29:37]   -> no change [nvidia/cudnn/developer-nvidia-com]
+[2026-11-23 03:29:40]   -> no change [nvidia/cudnn/developer-nvidia-com-blog-accelerating-transformers-with-nvidia-cudnn-]
+[2026-11-23 03:29:42]   -> no change [nvidia/cudnn/developer-nvidia-com-cuda]
+[2026-11-23 03:29:44]   -> no change [nvidia/cudnn/developer-nvidia-com-cuda-cuda-x-libraries-cudnn]
+[2026-11-23 03:29:44] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-23 03:29:46]   -> no change [nvidia/cuda]
+[2026-11-23 03:29:46]   crawl mode (host scope): 25 in-scope links found, crawling up to 6
+[2026-11-23 03:29:48]   -> no change [nvidia/cuda/docs-nvidia-com-compute-sanitizer-releasenotes-index-html]
+[2026-11-23 03:29:56]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas]
+[2026-11-23 03:30:03]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas-index-html]
+[2026-11-23 06:45:06]   ERROR fetching https://docs.nvidia.com/cuda/cublas-patch-release-notes/ : 基础连接已经关闭: 发送时发生错误。
+[2026-11-23 07:13:09]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cuda-c-best-practices-guide-index-html]
+[2026-11-23 07:13:12]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cuda-gdb-index-html]
+[2026-11-23 07:13:12] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-23 07:13:13]   -> no change [nvidia/nim]
+[2026-11-23 07:13:13]   crawl mode (host scope): 63 in-scope links found, crawling up to 5
+[2026-11-23 07:13:16]   -> no change [nvidia/nim/docs-nvidia-com-nim-nemo-retriever-text-reranking-latest-overview-html]
+[2026-11-23 07:13:18]   -> CHANGE [nvidia/nim/docs-nvidia-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-23.md
+[2026-11-23 07:13:37]   -> screenshot -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-23.png
+[2026-11-23 09:25:23]   ERROR fetching https://docs.nvidia.com/?f3=0000018b-8cb9-d77c-a19f-defb23770000&s=0 : 基础连接已经关闭: 发送时发生错误。
+[2026-11-23 10:25:16]   -> CHANGE [nvidia/nim/docs-nvidia-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-23.md
+[2026-11-23 10:51:23]   WARN screenshot produced no file
+[2026-11-23 10:51:26]   -> CHANGE [nvidia/nim/docs-nvidia-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-23.md

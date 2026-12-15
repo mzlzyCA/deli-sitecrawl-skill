@@ -1,0 +1,39 @@
+[2026-11-17 03:22:31] ==== Crawl start: 2026-11-17_03-22-31 ====
+[2026-11-17 03:22:31] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-17 03:22:31] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-17 03:22:31] Loaded 16 sites
+[2026-11-17 03:22:31] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-17 03:22:33]   -> no change
+[2026-11-17 03:22:33] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-17 03:22:34]   -> no change
+[2026-11-17 03:22:34] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-17 03:31:05]   ERROR fetching https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html : 基础连接已经关闭: 发送时发生错误。
+[2026-11-17 03:31:05] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-17 03:37:05]   ERROR fetching https://docs.nvidia.com/nim/ : 基础连接已经关闭: 发送时发生错误。
+[2026-11-17 03:37:05] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-17 03:43:06]   ERROR fetching https://docs.nvidia.com/llms.txt : 基础连接已经关闭: 发送时发生错误。
+[2026-11-17 03:43:06] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-17 03:49:35]   ERROR fetching https://www.amd.com/en/developer/resources/rocm-hub.html : 基础连接已经关闭: 发送时发生错误。
+[2026-11-17 03:49:35] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-17 03:55:24]   ERROR fetching https://rocm.docs.amd.com/en/latest/about/release-notes.html : 基础连接已经关闭: 发送时发生错误。
+[2026-11-17 03:55:24] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-17 04:01:05]   ERROR fetching https://aihub.qualcomm.com/ : 基础连接已经关闭: 发送时发生错误。
+[2026-11-17 04:01:05] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-17 04:33:38]   ERROR fetching https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html : 操作超时。
+[2026-11-17 04:33:38] [intel/oneapi-toolkits] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html
+[2026-11-17 04:33:49]   -> no change
+[2026-11-17 04:33:49] [apple/developer] https://developer.apple.com/
+[2026-11-17 04:33:52]   -> no change
+[2026-11-17 04:33:52] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-17 04:33:52]   -> no change
+[2026-11-17 04:33:52] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-17 04:33:53]   -> no change
+[2026-11-17 04:33:53] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-17 04:33:54]   -> no change
+[2026-11-17 04:33:54] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-17 04:33:54]   -> no change
+[2026-11-17 04:33:54] [google/gemini-api-changelog] https://ai.google.dev/gemini-api/docs/changelog
+[2026-11-17 04:34:02]   -> no change
+[2026-11-17 04:34:02] ==== Crawl done: OK=9 FAIL=7 CHANGED=0 UNCHANGED=9 ====
+[2026-11-17 04:34:02] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-17.md
+[2026-11-17 04:34:02] 

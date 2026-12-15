@@ -1,0 +1,129 @@
+[2026-11-22 03:11:57] ==== Crawl start: 2026-11-22_03-11-57 ====
+[2026-11-22 03:11:57] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-22 03:11:57] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-22 03:11:57] Loaded 16 sites
+[2026-11-22 03:11:57] Screenshot browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[2026-11-22 03:11:57] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-22 03:11:59]   -> no change [nvidia/developer]
+[2026-11-22 03:12:00]   crawl mode (host scope): 41 in-scope links found, crawling up to 8
+[2026-11-22 03:12:02]   -> no change [nvidia/developer/developer-nvidia-com-ai-apps-for-rtx-pcs]
+[2026-11-22 03:12:06]   -> no change [nvidia/developer/developer-nvidia-com-blog-build-tool-calling-parsers-in-rust-with-ai-a]
+[2026-11-22 03:12:08]   -> no change [nvidia/developer/developer-nvidia-com-blog-build-training-ready-physical-ai-datasets-wi]
+[2026-11-22 03:12:11]   -> no change [nvidia/developer/developer-nvidia-com-blog-faster-scientific-simulations-with-new-fp64-]
+[2026-11-22 03:12:13]   -> no change [nvidia/developer/developer-nvidia-com-blog-keep-distributed-training-running-with-autom]
+[2026-11-22 03:12:16]   -> no change [nvidia/developer/developer-nvidia-com-blog-memory-enforced-gpu-sharing-in-kubernetes-wi]
+[2026-11-22 03:12:19]   -> CHANGE [nvidia/developer/developer-nvidia-com-blog-reducing-rollout-bottlenecks-in-reinforcemen] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\pages\developer-nvidia-com-blog-reducing-rollout-bottlenecks-in-reinforcemen\changes\2026-11-22.md
+[2026-11-22 03:12:22]   -> no change [nvidia/developer/developer-nvidia-com-blog-run-gpu-powered-black-hole-interferometry-wi]
+[2026-11-22 03:12:22] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-22 03:12:24]   -> no change [nvidia/cudnn]
+[2026-11-22 03:12:24]   crawl mode (host scope): 11 in-scope links found, crawling up to 4
+[2026-11-22 03:12:26]   -> no change [nvidia/cudnn/developer-nvidia-com]
+[2026-11-22 03:12:30]   -> no change [nvidia/cudnn/developer-nvidia-com-blog-accelerating-transformers-with-nvidia-cudnn-]
+[2026-11-22 03:12:32]   -> no change [nvidia/cudnn/developer-nvidia-com-cuda]
+[2026-11-22 03:12:33]   -> no change [nvidia/cudnn/developer-nvidia-com-cuda-cuda-x-libraries-cudnn]
+[2026-11-22 03:12:33] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-22 03:12:36]   -> no change [nvidia/cuda]
+[2026-11-22 03:12:36]   crawl mode (host scope): 25 in-scope links found, crawling up to 6
+[2026-11-22 03:12:38]   -> no change [nvidia/cuda/docs-nvidia-com-compute-sanitizer-releasenotes-index-html]
+[2026-11-22 03:12:46]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas]
+[2026-11-22 03:29:27]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas-index-html]
+[2026-11-22 03:29:29]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas-patch-release-notes]
+[2026-11-22 03:29:32]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cuda-c-best-practices-guide-index-html]
+[2026-11-22 03:29:35]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cuda-gdb-index-html]
+[2026-11-22 03:29:35] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-22 03:29:36]   -> no change [nvidia/nim]
+[2026-11-22 03:29:36]   crawl mode (host scope): 63 in-scope links found, crawling up to 5
+[2026-11-22 04:28:34]   -> no change [nvidia/nim/docs-nvidia-com-nim-nemo-retriever-text-reranking-latest-overview-html]
+[2026-11-22 08:19:24]   ERROR fetching https://docs.nvidia.com/ : 基础连接已经关闭: 发送时发生错误。
+[2026-11-22 10:42:26]   -> CHANGE [nvidia/nim/docs-nvidia-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-22.md
+[2026-11-22 10:42:46]   -> screenshot -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-22.png
+[2026-11-22 10:42:48]   -> CHANGE [nvidia/nim/docs-nvidia-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-22.md
+[2026-11-22 10:43:05]   -> screenshot -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-22.png
+[2026-11-22 10:43:09]   -> CHANGE [nvidia/nim/docs-nvidia-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-22.md
+[2026-11-22 10:43:19]   -> screenshot -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\pages\docs-nvidia-com\changes\2026-11-22.png
+[2026-11-22 10:43:19] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-22 10:43:20]   -> no change [nvidia/llms-txt]
+[2026-11-22 10:43:20] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-22 10:43:23]   -> no change [amd/rocm-hub]
+[2026-11-22 10:43:23]   crawl mode (host scope): 202 in-scope links found, crawling up to 6
+[2026-11-22 10:43:25]   -> no change [amd/rocm-hub/www-amd-com-de-developer-resources-rocm-hub-html]
+[2026-11-22 10:43:28]   -> no change [amd/rocm-hub/www-amd-com-en-html]
+[2026-11-22 10:43:30]   -> no change [amd/rocm-hub/www-amd-com-en-blogs-html]
+[2026-11-22 10:43:32]   -> no change [amd/rocm-hub/www-amd-com-en-corporate-html]
+[2026-11-22 10:43:35]   -> no change [amd/rocm-hub/www-amd-com-en-corporate-careers-html]
+[2026-11-22 10:43:37]   -> no change [amd/rocm-hub/www-amd-com-en-corporate-contacts-html]
+[2026-11-22 10:43:37] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-22 10:43:41]   -> no change [amd/rocm-release-notes]
+[2026-11-22 10:43:41]   crawl mode (host scope): 175 in-scope links found, crawling up to 5
+[2026-11-22 10:43:43]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com]
+[2026-11-22 10:43:45]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest]
+[2026-11-22 10:43:47]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest-sources-about-release-notes-md]
+[2026-11-22 10:43:49]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest-about-license-html]
+[2026-11-22 10:43:50]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest-about-transition-guide-therock-html]
+[2026-11-22 10:43:50] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-22 10:43:52]   -> no change [qualcomm/ai-hub]
+[2026-11-22 10:43:52]   crawl mode (host scope): 46 in-scope links found, crawling up to 6
+[2026-11-22 10:43:54]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-bolditalic-s-p-21fo3t-b2y]
+[2026-11-22 10:43:56]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-bold-s-p-1o0x0-j-nw-m-otf]
+[2026-11-22 10:43:58]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-mediumitalic-s-p-226ft-kd]
+[2026-11-22 10:44:00]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-medium-s-p-27t1-1vppfrxl-]
+[2026-11-22 10:44:02]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-regularitalic-s-p-1ccer-7]
+[2026-11-22 10:44:03]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-regular-s-p-1-2oyfbuec26w]
+[2026-11-22 10:44:03] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-22 10:44:06]   -> no change [intel/oneapi-toolkit-rn]
+[2026-11-22 10:44:06]   crawl mode (host scope): 34 in-scope links found, crawling up to 5
+[2026-11-22 10:44:10]   -> CHANGE [intel/oneapi-toolkit-rn/www-intel-cn] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\pages\www-intel-cn\changes\2026-11-22.md
+[2026-11-22 10:44:12]   -> CHANGE [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-companyinfo-capital-html] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\pages\www-intel-cn-content-www-cn-zh-companyinfo-capital-html\changes\2026-11-22.md
+[2026-11-22 10:44:14]   -> CHANGE [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-company-overview-company-overview-html] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\pages\www-intel-cn-content-www-cn-zh-company-overview-company-overview-html\changes\2026-11-22.md
+[2026-11-22 10:44:17]   -> CHANGE [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-company-overview-contact-us-social-html] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\pages\www-intel-cn-content-www-cn-zh-company-overview-contact-us-social-html\changes\2026-11-22.md
+[2026-11-22 10:44:20]   -> CHANGE [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-corporate-responsibility-corporate-resp] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\pages\www-intel-cn-content-www-cn-zh-corporate-responsibility-corporate-resp\changes\2026-11-22.md
+[2026-11-22 10:44:20] [intel/oneapi-toolkits] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html
+[2026-11-22 10:44:21]   -> no change [intel/oneapi-toolkits]
+[2026-11-22 10:44:21]   crawl mode (host scope): 34 in-scope links found, crawling up to 4
+[2026-11-22 10:44:24]   -> no change [intel/oneapi-toolkits/www-intel-cn]
+[2026-11-22 10:44:27]   -> no change [intel/oneapi-toolkits/www-intel-cn-content-www-cn-zh-companyinfo-capital-html]
+[2026-11-22 10:44:30]   -> no change [intel/oneapi-toolkits/www-intel-cn-content-www-cn-zh-company-overview-company-overview-html]
+[2026-11-22 10:44:32]   -> no change [intel/oneapi-toolkits/www-intel-cn-content-www-cn-zh-company-overview-contact-us-social-html]
+[2026-11-22 10:44:32] [apple/developer] https://developer.apple.com/
+[2026-11-22 10:44:34]   -> no change [apple/developer]
+[2026-11-22 10:44:34]   crawl mode (host scope): 119 in-scope links found, crawling up to 8
+[2026-11-22 10:44:36]   -> no change [apple/developer/developer-apple-com-academies]
+[2026-11-22 10:44:38]   -> no change [apple/developer/developer-apple-com-accessories]
+[2026-11-22 10:44:41]   -> no change [apple/developer/developer-apple-com-account]
+[2026-11-22 10:44:44]   -> no change [apple/developer/developer-apple-com-account]
+[2026-11-22 10:44:47]   -> no change [apple/developer/developer-apple-com-account-ios-certificate]
+[2026-11-22 10:44:49]   -> no change [apple/developer/developer-apple-com-account-resources]
+[2026-11-22 10:44:51]   -> no change [apple/developer/developer-apple-com-apple-home]
+[2026-11-22 10:44:52]   -> no change [apple/developer/developer-apple-com-apple-intelligence]
+[2026-11-22 10:44:52] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-22 10:44:55]   -> no change [apple/newsroom-developer]
+[2026-11-22 10:44:55]   crawl mode (host scope): 149 in-scope links found, crawling up to 6
+[2026-11-22 10:44:57]   -> no change [apple/newsroom-developer/www-apple-com]
+[2026-11-22 10:44:59]   -> no change [apple/newsroom-developer/www-apple-com-accessibility]
+[2026-11-22 10:45:02]   -> no change [apple/newsroom-developer/www-apple-com-ae-newsroom]
+[2026-11-22 10:45:04]   -> no change [apple/newsroom-developer/www-apple-com-ae-ar-newsroom]
+[2026-11-22 10:45:06]   -> no change [apple/newsroom-developer/www-apple-com-airpods]
+[2026-11-22 10:45:08]   -> no change [apple/newsroom-developer/www-apple-com-airtag]
+[2026-11-22 10:45:08] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-22 10:45:12]   -> no change [ascend/developer-home]
+[2026-11-22 10:45:12]   crawl mode (host scope): 35 in-scope links found, crawling up to 5
+[2026-11-22 10:45:14]   -> no change [ascend/developer-home/www-hiascend-com]
+[2026-11-22 10:45:17]   -> no change [ascend/developer-home/www-hiascend-com-activities]
+[2026-11-22 10:45:19]   -> no change [ascend/developer-home/www-hiascend-com-activities-news]
+[2026-11-22 10:45:21]   -> no change [ascend/developer-home/www-hiascend-com-cann]
+[2026-11-22 10:45:24]   -> no change [ascend/developer-home/www-hiascend-com-cn-developer-recommendation]
+[2026-11-22 10:45:24] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-22 10:45:25]   -> no change [ascend/cann-document]
+[2026-11-22 10:45:25]   crawl mode (host scope): 17 in-scope links found, crawling up to 4
+[2026-11-22 10:45:28]   -> no change [ascend/cann-document/www-hiascend-com]
+[2026-11-22 10:45:30]   -> no change [ascend/cann-document/www-hiascend-com-activities]
+[2026-11-22 10:45:33]   -> no change [ascend/cann-document/www-hiascend-com-activities-news]
+[2026-11-22 10:45:35]   -> no change [ascend/cann-document/www-hiascend-com-cann]
+[2026-11-22 10:45:35] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-22 10:45:38]   -> no change [kunpeng/devkit-release-notes]
+[2026-11-22 10:45:38]   crawl mode (host scope): 0 in-scope links found, crawling up to 4
+[2026-11-22 10:45:38] [google/gemini-api-changelog] https://ai.google.dev/gemini-api/docs/changelog
+[2026-11-22 10:47:39]   ERROR fetching https://ai.google.dev/gemini-api/docs/changelog : 操作超时。
+[2026-11-22 10:47:39] ==== Crawl done: OK=86 FAIL=2 CHANGED=9 UNCHANGED=77 PAGES=87 SUBPAGES=72 ====
+[2026-11-22 10:47:40] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-22.md
+[2026-11-22 10:47:40] 

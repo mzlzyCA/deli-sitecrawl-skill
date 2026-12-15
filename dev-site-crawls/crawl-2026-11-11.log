@@ -1,0 +1,116 @@
+[2026-11-11 17:38:34] ==== Crawl start: 2026-11-11_17-38-34 ====
+[2026-11-11 17:38:34] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-11 17:38:34] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-11 17:38:34] Loaded 16 sites
+[2026-11-11 17:38:34] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-11 17:39:34]   ERROR fetching https://developer.nvidia.com/ : 操作超时。
+[2026-11-11 17:39:34] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-11 17:39:40]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cudnn\changes\2026-11-11.md
+[2026-11-11 17:39:40] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-11 17:40:40]   ERROR fetching https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html : 操作超时。
+[2026-11-11 17:40:40] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-11 17:40:55]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\changes\2026-11-11.md
+[2026-11-11 17:40:55] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-11 17:41:18]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\llms-txt\changes\2026-11-11.md
+[2026-11-11 17:41:18] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-11 17:42:18]   ERROR fetching https://www.amd.com/en/developer/resources/rocm-hub.html : 操作超时。
+[2026-11-11 17:42:18] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-11 17:42:20]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-release-notes\changes\2026-11-11.md
+[2026-11-11 17:42:20] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-11 17:42:21]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\qualcomm\ai-hub\changes\2026-11-11.md
+[2026-11-11 17:42:21] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-11 17:42:22]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\changes\2026-11-11.md
+[2026-11-11 17:42:22] [intel/onemkl-whatsnew] https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html
+[2026-11-11 17:43:22]   ERROR fetching https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html : 操作超时。
+[2026-11-11 17:43:22] [apple/developer] https://developer.apple.com/
+[2026-11-11 17:43:22]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\developer\changes\2026-11-11.md
+[2026-11-11 17:43:22] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-11 17:43:22]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\newsroom-developer\changes\2026-11-11.md
+[2026-11-11 17:43:22] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-11 17:43:23]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\developer-home\changes\2026-11-11.md
+[2026-11-11 17:43:23] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-11 17:43:23]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\cann-document\changes\2026-11-11.md
+[2026-11-11 17:43:23] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-11 17:43:24]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\kunpeng\devkit-release-notes\changes\2026-11-11.md
+[2026-11-11 17:43:24] [google/gemini-api-changelog] https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md
+[2026-11-11 17:43:25]   ERROR fetching https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md : 远程服务器返回错误: (404) 未找到。
+[2026-11-11 17:43:25] ==== Crawl done: OK=11 FAIL=5 CHANGED=11 UNCHANGED=0 ====
+[2026-11-11 17:43:25] 
+[2026-11-11 17:49:07] ==== Crawl start: 2026-11-11_17-49-07 ====
+[2026-11-11 17:49:07] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-11 17:49:07] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-11 17:49:07] Loaded 16 sites
+[2026-11-11 17:49:07] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-11 17:49:10]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\changes\2026-11-11.md
+[2026-11-11 17:49:10] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-11 17:49:13]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cudnn\changes\2026-11-11.md
+[2026-11-11 17:49:13] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-11 17:49:17]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cuda\changes\2026-11-11.md
+[2026-11-11 17:49:17] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-11 17:49:19]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\changes\2026-11-11.md
+[2026-11-11 17:49:19] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-11 17:49:19]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\llms-txt\changes\2026-11-11.md
+[2026-11-11 17:49:19] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-11 17:50:20]   ERROR fetching https://www.amd.com/en/developer/resources/rocm-hub.html : 操作超时。
+[2026-11-11 17:50:20] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-11 17:50:24]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-release-notes\changes\2026-11-11.md
+[2026-11-11 17:50:24] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-11 17:50:25]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\qualcomm\ai-hub\changes\2026-11-11.md
+[2026-11-11 17:50:25] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-11 17:50:26]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\changes\2026-11-11.md
+[2026-11-11 17:50:26] [intel/onemkl-whatsnew] https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html
+[2026-11-11 17:50:28]   ERROR fetching https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html : 远程服务器返回错误: (403) 已禁止。
+[2026-11-11 17:50:28] [apple/developer] https://developer.apple.com/
+[2026-11-11 17:50:29]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\developer\changes\2026-11-11.md
+[2026-11-11 17:50:29] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-11 17:50:29]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\newsroom-developer\changes\2026-11-11.md
+[2026-11-11 17:50:29] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-11 17:50:30]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\developer-home\changes\2026-11-11.md
+[2026-11-11 17:50:30] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-11 17:50:30]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\cann-document\changes\2026-11-11.md
+[2026-11-11 17:50:30] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-11 17:50:30]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\kunpeng\devkit-release-notes\changes\2026-11-11.md
+[2026-11-11 17:50:30] [google/gemini-api-changelog] https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md
+[2026-11-11 17:50:57]   ERROR fetching https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md : 远程服务器返回错误: (404) 未找到。
+[2026-11-11 17:50:57] ==== Crawl done: OK=13 FAIL=3 CHANGED=13 UNCHANGED=0 ====
+[2026-11-11 17:50:57] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-11.md
+[2026-11-11 17:50:57] 
+[2026-11-11 17:51:16] ==== Crawl start: 2026-11-11_17-51-16 ====
+[2026-11-11 17:51:16] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-11 17:51:16] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-11 17:51:16] Loaded 16 sites
+[2026-11-11 17:51:16] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-11 17:51:20]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\changes\2026-11-11.md
+[2026-11-11 17:51:20] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-11 17:51:23]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cudnn\changes\2026-11-11.md
+[2026-11-11 17:51:23] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-11 17:51:28]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cuda\changes\2026-11-11.md
+[2026-11-11 17:51:28] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-11 17:51:29]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\changes\2026-11-11.md
+[2026-11-11 17:51:29] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-11 17:51:30]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\llms-txt\changes\2026-11-11.md
+[2026-11-11 17:51:30] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-11 17:51:36]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-hub\changes\2026-11-11.md
+[2026-11-11 17:51:36] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-11 17:51:39]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-release-notes\changes\2026-11-11.md
+[2026-11-11 17:51:39] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-11 17:51:41]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\qualcomm\ai-hub\changes\2026-11-11.md
+[2026-11-11 17:51:41] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-11 17:51:41]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\changes\2026-11-11.md
+[2026-11-11 17:51:41] [intel/onemkl-whatsnew] https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html
+[2026-11-11 17:51:42]   ERROR fetching https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html : 远程服务器返回错误: (403) 已禁止。
+[2026-11-11 17:51:42] [apple/developer] https://developer.apple.com/
+[2026-11-11 17:51:43]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\developer\changes\2026-11-11.md
+[2026-11-11 17:51:43] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-11 17:51:44]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\newsroom-developer\changes\2026-11-11.md
+[2026-11-11 17:51:44] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-11 17:51:45]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\developer-home\changes\2026-11-11.md
+[2026-11-11 17:51:45] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-11 17:51:45]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\cann-document\changes\2026-11-11.md
+[2026-11-11 17:51:45] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-11 17:51:45]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\kunpeng\devkit-release-notes\changes\2026-11-11.md
+[2026-11-11 17:51:45] [google/gemini-api-changelog] https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md
+[2026-11-11 17:51:46]   ERROR fetching https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md : 远程服务器返回错误: (404) 未找到。
+[2026-11-11 17:51:46] ==== Crawl done: OK=14 FAIL=2 CHANGED=14 UNCHANGED=0 ====
+[2026-11-11 17:51:46] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-11.md
+[2026-11-11 17:51:46] 

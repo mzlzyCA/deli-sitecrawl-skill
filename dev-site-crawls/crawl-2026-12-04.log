@@ -1,0 +1,13 @@
+[2026-12-04 03:25:05] ==== Crawl start: 2026-12-04_03-25-05 ====
+[2026-12-04 03:25:05] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-12-04 03:25:05] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-12-04 03:25:05] Loaded 20 sites
+[2026-12-04 03:25:05] Screenshot browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[2026-12-04 03:25:05] [nvidia/developer] https://developer.nvidia.com/
+[2026-12-04 03:25:08]   -> CHANGE [nvidia/developer] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\changes\2026-12-04.md
+[2026-12-04 03:25:10]   WARN screenshot produced no file
+[2026-12-04 03:25:10]   crawl mode (host scope): 40 in-scope links found, crawling up to 8
+[2026-12-04 04:12:18]   ERROR fetching https://developer.nvidia.com/ai-apps-for-rtx-pcs : 无法连接到远程服务器
+[2026-12-04 04:17:31]   ERROR fetching https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/ : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-12-04 04:22:01]   ERROR fetching https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/ : 操作超时。
+[2026-12-04 06:17:01]   ERROR fetching https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/ : 未能解析此远程名称: 'developer.nvidia.com'

@@ -1,0 +1,154 @@
+[2026-11-13 03:08:32] ==== Crawl start: 2026-11-13_03-08-32 ====
+[2026-11-13 03:08:32] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-13 03:08:32] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-13 03:08:32] Loaded 16 sites
+[2026-11-13 03:08:32] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-13 03:08:34]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\changes\2026-11-13.md
+[2026-11-13 03:08:34] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-13 03:08:36]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cudnn\changes\2026-11-13.md
+[2026-11-13 03:08:36] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-13 09:19:08]   ERROR fetching https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html : 操作超时。
+[2026-11-13 09:19:08] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-13 09:19:10]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\nim\changes\2026-11-13.md
+[2026-11-13 09:19:10] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-13 09:19:11]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\llms-txt\changes\2026-11-13.md
+[2026-11-13 09:19:11] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-13 09:19:13]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-hub\changes\2026-11-13.md
+[2026-11-13 09:19:13] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-13 09:19:16]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-release-notes\changes\2026-11-13.md
+[2026-11-13 09:19:16] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-13 09:19:18]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\qualcomm\ai-hub\changes\2026-11-13.md
+[2026-11-13 09:19:18] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-13 09:19:20]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\changes\2026-11-13.md
+[2026-11-13 09:19:20] [intel/onemkl-whatsnew] https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html
+[2026-11-13 09:19:23]   ERROR fetching https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html : 远程服务器返回错误: (403) 已禁止。
+[2026-11-13 09:19:23] [apple/developer] https://developer.apple.com/
+[2026-11-13 09:19:24]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\developer\changes\2026-11-13.md
+[2026-11-13 09:19:24] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-13 09:19:26]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\newsroom-developer\changes\2026-11-13.md
+[2026-11-13 09:19:26] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-13 09:19:30]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\developer-home\changes\2026-11-13.md
+[2026-11-13 09:19:30] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-13 09:19:31]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\cann-document\changes\2026-11-13.md
+[2026-11-13 09:19:31] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-13 09:19:33]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\kunpeng\devkit-release-notes\changes\2026-11-13.md
+[2026-11-13 09:19:33] [google/gemini-api-changelog] https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md
+[2026-11-13 09:19:35]   ERROR fetching https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md : 远程服务器返回错误: (404) 未找到。
+[2026-11-13 09:19:35] ==== Crawl done: OK=13 FAIL=3 CHANGED=13 UNCHANGED=0 ====
+[2026-11-13 09:19:35] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-13.md
+[2026-11-13 09:19:35] 
+[2026-11-13 11:41:41] ==== Crawl start: 2026-11-13_11-41-41 ====
+[2026-11-13 11:41:41] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-13 11:41:41] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-13 11:41:41] Loaded 16 sites
+[2026-11-13 11:41:41] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-13 11:41:43]   -> no change
+[2026-11-13 11:41:43] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-13 11:41:44]   -> no change
+[2026-11-13 11:41:44] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-13 11:41:46]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cuda\changes\2026-11-13.md
+[2026-11-13 11:41:46] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-13 11:41:47]   -> no change
+[2026-11-13 11:41:47] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-13 11:41:47]   -> no change
+[2026-11-13 11:41:47] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-13 11:41:49]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-hub\changes\2026-11-13.md
+[2026-11-13 11:41:49] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-13 11:41:51]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-release-notes\changes\2026-11-13.md
+[2026-11-13 11:41:51] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-13 11:41:54]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\qualcomm\ai-hub\changes\2026-11-13.md
+[2026-11-13 11:41:54] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-13 11:42:07] [intel/oneapi-toolkits] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html
+[2026-11-13 11:42:08] [apple/developer] https://developer.apple.com/
+[2026-11-13 11:42:11]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\developer\changes\2026-11-13.md
+[2026-11-13 11:42:11] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-13 11:42:11]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\newsroom-developer\changes\2026-11-13.md
+[2026-11-13 11:42:11] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-13 11:42:12]   -> no change
+[2026-11-13 11:42:12] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-13 11:42:12]   -> no change
+[2026-11-13 11:42:12] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-13 11:42:12]   -> no change
+[2026-11-13 11:42:12] [google/gemini-api-changelog] https://ai.google.dev/gemini-api/docs/changelog
+[2026-11-13 11:42:18]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\google\gemini-api-changelog\changes\2026-11-13.md
+[2026-11-13 11:42:18] ==== Crawl done: OK=14 FAIL=2 CHANGED=7 UNCHANGED=7 ====
+[2026-11-13 11:42:18] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-13.md
+[2026-11-13 11:42:18] 
+[2026-11-13 11:46:46] ==== Crawl start: 2026-11-13_11-46-46 ====
+[2026-11-13 11:46:46] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-13 11:46:46] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-13 11:46:46] Loaded 16 sites
+[2026-11-13 11:46:46] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-13 11:46:48]   -> no change
+[2026-11-13 11:46:48] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-13 11:46:49]   -> no change
+[2026-11-13 11:46:49] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-13 11:46:52]   -> no change
+[2026-11-13 11:46:52] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-13 11:46:52]   -> no change
+[2026-11-13 11:46:52] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-13 11:46:52]   -> no change
+[2026-11-13 11:46:52] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-13 11:46:54]   -> no change
+[2026-11-13 11:46:54] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-13 11:46:56]   -> no change
+[2026-11-13 11:46:56] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-13 11:46:58]   -> no change
+[2026-11-13 11:46:58] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-13 11:46:59]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkit-rn\changes\2026-11-13.md
+[2026-11-13 11:46:59] [intel/oneapi-toolkits] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html
+[2026-11-13 11:46:59]   -> CHANGE detected. Diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\intel\oneapi-toolkits\changes\2026-11-13.md
+[2026-11-13 11:46:59] [apple/developer] https://developer.apple.com/
+[2026-11-13 11:47:01]   -> no change
+[2026-11-13 11:47:01] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-13 11:47:02]   -> no change
+[2026-11-13 11:47:02] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-13 11:47:03]   -> no change
+[2026-11-13 11:47:03] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-13 11:47:03]   -> no change
+[2026-11-13 11:47:03] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-13 11:47:03]   -> no change
+[2026-11-13 11:47:03] [google/gemini-api-changelog] https://ai.google.dev/gemini-api/docs/changelog
+[2026-11-13 11:47:09]   -> no change
+[2026-11-13 11:47:09] ==== Crawl done: OK=16 FAIL=0 CHANGED=2 UNCHANGED=14 ====
+[2026-11-13 11:47:09] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-13.md
+[2026-11-13 11:47:09] 
+[2026-11-13 12:41:31] ==== Crawl start: 2026-11-13_12-41-31 ====
+[2026-11-13 12:41:31] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-13 12:41:31] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-13 12:41:31] Loaded 16 sites
+[2026-11-13 12:41:31] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-13 12:41:35]   -> no change
+[2026-11-13 12:41:35] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-13 12:41:36]   -> no change
+[2026-11-13 12:41:36] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-13 12:41:40]   -> no change
+[2026-11-13 12:41:40] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-13 12:41:41]   -> no change
+[2026-11-13 12:41:41] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-13 12:41:41]   -> no change
+[2026-11-13 12:41:41] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-11-13 12:41:47]   -> no change
+[2026-11-13 12:41:47] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-11-13 12:41:51]   -> no change
+[2026-11-13 12:41:51] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-11-13 12:41:56]   -> no change
+[2026-11-13 12:41:56] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-11-13 12:41:57]   -> no change
+[2026-11-13 12:41:57] [intel/oneapi-toolkits] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html
+[2026-11-13 12:41:58]   -> no change
+[2026-11-13 12:41:58] [apple/developer] https://developer.apple.com/
+[2026-11-13 12:42:01]   -> no change
+[2026-11-13 12:42:01] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-11-13 12:42:03]   -> no change
+[2026-11-13 12:42:03] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-11-13 12:42:05]   -> no change
+[2026-11-13 12:42:05] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-11-13 12:42:06]   -> no change
+[2026-11-13 12:42:06] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-11-13 12:42:08]   -> no change
+[2026-11-13 12:42:08] [google/gemini-api-changelog] https://ai.google.dev/gemini-api/docs/changelog
+[2026-11-13 12:42:17]   -> no change
+[2026-11-13 12:42:17] ==== Crawl done: OK=16 FAIL=0 CHANGED=0 UNCHANGED=16 ====
+[2026-11-13 12:42:17] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-11-13.md
+[2026-11-13 12:42:17] 

@@ -1,0 +1,165 @@
+[2026-12-02 03:05:53] ==== Crawl start: 2026-12-02_03-05-53 ====
+[2026-12-02 03:05:53] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-12-02 03:05:53] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-12-02 03:05:53] Loaded 20 sites
+[2026-12-02 03:05:53] Screenshot browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[2026-12-02 03:05:53] [nvidia/developer] https://developer.nvidia.com/
+[2026-12-02 03:05:56]   -> CHANGE [nvidia/developer] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\changes\2026-12-02.md
+[2026-12-02 03:05:57]   WARN screenshot produced no file
+[2026-12-02 03:05:57]   crawl mode (host scope): 41 in-scope links found, crawling up to 8
+[2026-12-02 03:06:01]   -> no change [nvidia/developer/developer-nvidia-com-ai-apps-for-rtx-pcs]
+[2026-12-02 04:02:50]   ERROR fetching https://developer.nvidia.com/blog/faster-scientific-simulations-with-new-fp64-algorithms-in-nvidia-cublas/ : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 04:46:19]   ERROR fetching https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/ : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 05:11:54]   -> CHANGE [nvidia/developer/developer-nvidia-com-blog-how-to-run-nvidia-cosmos-3-on-local-ai-devic] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\pages\developer-nvidia-com-blog-how-to-run-nvidia-cosmos-3-on-local-ai-devic\changes\2026-12-02.md
+[2026-12-02 05:11:56]   WARN screenshot produced no file
+[2026-12-02 05:11:58]   -> no change [nvidia/developer/developer-nvidia-com-blog-keep-distributed-training-running-with-autom]
+[2026-12-02 05:12:00]   -> CHANGE [nvidia/developer/developer-nvidia-com-blog-post-train-nvidia-nemotron-3-5-super-vl-for-] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\developer\pages\developer-nvidia-com-blog-post-train-nvidia-nemotron-3-5-super-vl-for-\changes\2026-12-02.md
+[2026-12-02 05:12:03]   -> no change [nvidia/developer/developer-nvidia-com-blog-reducing-rollout-bottlenecks-in-reinforcemen]
+[2026-12-02 05:12:06]   -> no change [nvidia/developer/developer-nvidia-com-blog-whats-new-for-game-developers-ai-animation-a]
+[2026-12-02 05:12:06] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-12-02 05:12:07]   -> no change [nvidia/cudnn]
+[2026-12-02 05:12:07]   crawl mode (host scope): 11 in-scope links found, crawling up to 4
+[2026-12-02 05:12:08]   -> CHANGE [nvidia/cudnn/developer-nvidia-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\cudnn\pages\developer-nvidia-com\changes\2026-12-02.md
+[2026-12-02 05:12:09]   WARN screenshot produced no file
+[2026-12-02 07:05:54]   -> no change [nvidia/cudnn/developer-nvidia-com-blog-accelerating-transformers-with-nvidia-cudnn-]
+[2026-12-02 07:05:56]   -> no change [nvidia/cudnn/developer-nvidia-com-cuda]
+[2026-12-02 08:08:50]   ERROR fetching https://developer.nvidia.com/cuda/cuda-x-libraries/cudnn : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 08:08:50] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-12-02 08:35:58]   -> no change [nvidia/cuda]
+[2026-12-02 08:35:58]   crawl mode (host scope): 25 in-scope links found, crawling up to 6
+[2026-12-02 08:35:59]   -> no change [nvidia/cuda/docs-nvidia-com-compute-sanitizer-releasenotes-index-html]
+[2026-12-02 08:36:08]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas]
+[2026-12-02 08:36:17]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas-index-html]
+[2026-12-02 08:36:19]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cublas-patch-release-notes]
+[2026-12-02 08:41:51]   -> no change [nvidia/cuda/docs-nvidia-com-cuda-cuda-c-best-practices-guide-index-html]
+[2026-12-02 09:22:20]   ERROR fetching https://docs.nvidia.com/cuda/cuda-gdb/index.html : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 09:22:20] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-12-02 09:57:56]   ERROR fetching https://docs.nvidia.com/nim/ : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 09:57:56] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-12-02 09:57:59]   -> CHANGE [nvidia/llms-txt] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\nvidia\llms-txt\changes\2026-12-02.md
+[2026-12-02 09:58:00]   WARN screenshot produced no file
+[2026-12-02 09:58:00] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html
+[2026-12-02 09:58:02]   -> no change [amd/rocm-hub]
+[2026-12-02 09:58:02]   crawl mode (host scope): 202 in-scope links found, crawling up to 6
+[2026-12-02 10:56:25]   ERROR fetching https://www.amd.com/de/developer/resources/rocm-hub.html : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 10:56:29]   -> CHANGE [amd/rocm-hub/www-amd-com-en-html] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-hub\pages\www-amd-com-en-html\changes\2026-12-02.md
+[2026-12-02 10:56:30]   WARN screenshot produced no file
+[2026-12-02 10:56:33]   -> CHANGE [amd/rocm-hub/www-amd-com-en-blogs-html] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\amd\rocm-hub\pages\www-amd-com-en-blogs-html\changes\2026-12-02.md
+[2026-12-02 10:56:34]   WARN screenshot produced no file
+[2026-12-02 10:56:36]   -> no change [amd/rocm-hub/www-amd-com-en-corporate-html]
+[2026-12-02 10:56:39]   -> no change [amd/rocm-hub/www-amd-com-en-corporate-careers-html]
+[2026-12-02 10:56:41]   -> no change [amd/rocm-hub/www-amd-com-en-corporate-contacts-html]
+[2026-12-02 10:56:41] [amd/rocm-release-notes] https://rocm.docs.amd.com/en/latest/about/release-notes.html
+[2026-12-02 10:56:46]   -> no change [amd/rocm-release-notes]
+[2026-12-02 10:56:46]   crawl mode (host scope): 175 in-scope links found, crawling up to 5
+[2026-12-02 10:56:47]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com]
+[2026-12-02 10:56:49]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest]
+[2026-12-02 10:56:51]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest-sources-about-release-notes-md]
+[2026-12-02 10:56:53]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest-about-license-html]
+[2026-12-02 10:56:54]   -> no change [amd/rocm-release-notes/rocm-docs-amd-com-en-latest-about-transition-guide-therock-html]
+[2026-12-02 10:56:54] [qualcomm/ai-hub] https://aihub.qualcomm.com/
+[2026-12-02 10:56:56]   -> no change [qualcomm/ai-hub]
+[2026-12-02 10:56:56]   crawl mode (host scope): 46 in-scope links found, crawling up to 6
+[2026-12-02 10:56:58]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-bolditalic-s-p-21fo3t-b2y]
+[2026-12-02 10:57:00]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-bold-s-p-1o0x0-j-nw-m-otf]
+[2026-12-02 10:57:02]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-mediumitalic-s-p-226ft-kd]
+[2026-12-02 10:57:04]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-medium-s-p-27t1-1vppfrxl-]
+[2026-12-02 10:57:06]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-regularitalic-s-p-1ccer-7]
+[2026-12-02 10:57:08]   -> no change [qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-regular-s-p-1-2oyfbuec26w]
+[2026-12-02 10:57:08] [intel/oneapi-toolkit-rn] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html
+[2026-12-02 10:57:09]   -> no change [intel/oneapi-toolkit-rn]
+[2026-12-02 10:57:09]   crawl mode (host scope): 34 in-scope links found, crawling up to 5
+[2026-12-02 10:57:12]   -> no change [intel/oneapi-toolkit-rn/www-intel-cn]
+[2026-12-02 10:57:19]   -> no change [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-companyinfo-capital-html]
+[2026-12-02 10:57:21]   -> no change [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-company-overview-company-overview-html]
+[2026-12-02 10:57:41]   -> no change [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-company-overview-contact-us-social-html]
+[2026-12-02 10:57:46]   -> no change [intel/oneapi-toolkit-rn/www-intel-cn-content-www-cn-zh-corporate-responsibility-corporate-resp]
+[2026-12-02 10:57:46] [intel/oneapi-toolkits] https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html
+[2026-12-02 10:57:50]   -> no change [intel/oneapi-toolkits]
+[2026-12-02 10:57:50]   crawl mode (host scope): 33 in-scope links found, crawling up to 4
+[2026-12-02 10:57:54]   -> no change [intel/oneapi-toolkits/www-intel-cn]
+[2026-12-02 10:57:55]   -> no change [intel/oneapi-toolkits/www-intel-cn-content-www-cn-zh-companyinfo-capital-html]
+[2026-12-02 10:57:57]   -> no change [intel/oneapi-toolkits/www-intel-cn-content-www-cn-zh-company-overview-company-overview-html]
+[2026-12-02 10:57:59]   -> no change [intel/oneapi-toolkits/www-intel-cn-content-www-cn-zh-company-overview-contact-us-social-html]
+[2026-12-02 10:57:59] [apple/developer] https://developer.apple.com/
+[2026-12-02 10:58:16]   -> no change [apple/developer]
+[2026-12-02 10:58:16]   crawl mode (host scope): 119 in-scope links found, crawling up to 8
+[2026-12-02 10:58:18]   -> no change [apple/developer/developer-apple-com-academies]
+[2026-12-02 10:58:20]   -> no change [apple/developer/developer-apple-com-accessories]
+[2026-12-02 10:58:22]   -> no change [apple/developer/developer-apple-com-account]
+[2026-12-02 10:58:24]   -> no change [apple/developer/developer-apple-com-account]
+[2026-12-02 10:58:27]   -> no change [apple/developer/developer-apple-com-account-ios-certificate]
+[2026-12-02 10:58:29]   -> no change [apple/developer/developer-apple-com-account-resources]
+[2026-12-02 10:58:31]   -> no change [apple/developer/developer-apple-com-apple-home]
+[2026-12-02 10:58:32]   -> no change [apple/developer/developer-apple-com-apple-intelligence]
+[2026-12-02 10:58:32] [apple/newsroom-developer] https://www.apple.com/newsroom/
+[2026-12-02 10:58:33]   -> no change [apple/newsroom-developer]
+[2026-12-02 10:58:33]   crawl mode (host scope): 149 in-scope links found, crawling up to 6
+[2026-12-02 10:58:35]   -> CHANGE [apple/newsroom-developer/www-apple-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\newsroom-developer\pages\www-apple-com\changes\2026-12-02.md
+[2026-12-02 10:58:36]   WARN screenshot produced no file
+[2026-12-02 10:58:38]   -> no change [apple/newsroom-developer/www-apple-com-accessibility]
+[2026-12-02 10:58:40]   -> no change [apple/newsroom-developer/www-apple-com-ae-newsroom]
+[2026-12-02 10:58:42]   -> no change [apple/newsroom-developer/www-apple-com-ae-ar-newsroom]
+[2026-12-02 10:58:45]   -> CHANGE [apple/newsroom-developer/www-apple-com-airpods] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\apple\newsroom-developer\pages\www-apple-com-airpods\changes\2026-12-02.md
+[2026-12-02 10:58:46]   WARN screenshot produced no file
+[2026-12-02 10:58:48]   -> no change [apple/newsroom-developer/www-apple-com-airtag]
+[2026-12-02 10:58:48] [ascend/developer-home] https://www.hiascend.com/developer
+[2026-12-02 10:58:49]   -> no change [ascend/developer-home]
+[2026-12-02 10:58:49]   crawl mode (host scope): 35 in-scope links found, crawling up to 5
+[2026-12-02 10:58:51]   -> CHANGE [ascend/developer-home/www-hiascend-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\developer-home\pages\www-hiascend-com\changes\2026-12-02.md
+[2026-12-02 10:58:52]   WARN screenshot produced no file
+[2026-12-02 10:58:53]   -> no change [ascend/developer-home/www-hiascend-com-activities]
+[2026-12-02 10:58:55]   -> no change [ascend/developer-home/www-hiascend-com-activities-news]
+[2026-12-02 10:58:57]   -> no change [ascend/developer-home/www-hiascend-com-cann]
+[2026-12-02 10:58:59]   -> no change [ascend/developer-home/www-hiascend-com-cn-developer-recommendation]
+[2026-12-02 10:58:59] [ascend/cann-document] https://www.hiascend.com/cann/document
+[2026-12-02 10:58:59]   -> no change [ascend/cann-document]
+[2026-12-02 10:58:59]   crawl mode (host scope): 16 in-scope links found, crawling up to 4
+[2026-12-02 10:59:01]   -> CHANGE [ascend/cann-document/www-hiascend-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\ascend\cann-document\pages\www-hiascend-com\changes\2026-12-02.md
+[2026-12-02 10:59:02]   WARN screenshot produced no file
+[2026-12-02 10:59:04]   -> no change [ascend/cann-document/www-hiascend-com-activities]
+[2026-12-02 10:59:06]   -> no change [ascend/cann-document/www-hiascend-com-activities-news]
+[2026-12-02 10:59:07]   -> no change [ascend/cann-document/www-hiascend-com-cann]
+[2026-12-02 10:59:07] [kunpeng/devkit-release-notes] https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html
+[2026-12-02 10:59:08]   -> no change [kunpeng/devkit-release-notes]
+[2026-12-02 10:59:08]   crawl mode (host scope): 0 in-scope links found, crawling up to 4
+[2026-12-02 10:59:08] [google/gemini-api-changelog] https://ai.google.dev/gemini-api/docs/changelog
+[2026-12-02 10:59:16]   -> no change [google/gemini-api-changelog]
+[2026-12-02 10:59:16]   crawl mode (host scope): 2 in-scope links found, crawling up to 4
+[2026-12-02 10:59:21]   -> no change [google/gemini-api-changelog/ai-google-dev-docs-changelog-md]
+[2026-12-02 10:59:43]   ERROR fetching https://ai.google.dev/prompts/new_chat?utm_source=pwa&utm_medium=homescreen&lfhs=2 : 远程服务器返回错误: (404) 未找到。
+[2026-12-02 10:59:43] [anthropic/claude-release-notes] https://docs.anthropic.com/en/release-notes/overview
+[2026-12-02 10:59:50]   -> CHANGE [anthropic/claude-release-notes] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\anthropic\claude-release-notes\changes\2026-12-02.md
+[2026-12-02 10:59:51]   WARN screenshot produced no file
+[2026-12-02 10:59:52]   crawl mode (host scope): 180 in-scope links found, crawling up to 4
+[2026-12-02 11:04:51]   ERROR fetching https://docs.anthropic.com/ : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 11:30:19]   ERROR fetching https://docs.anthropic.com/docs/en/about-claude/api-credits-for-subscribers : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 11:35:55]   -> CHANGE [anthropic/claude-release-notes/docs-anthropic-com-docs-en-about-claude-model-deprecations] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\anthropic\claude-release-notes\pages\docs-anthropic-com-docs-en-about-claude-model-deprecations\changes\2026-12-02.md
+[2026-12-02 11:35:56]   WARN screenshot produced no file
+[2026-12-02 11:37:36]   -> no change [anthropic/claude-release-notes/docs-anthropic-com-docs-en-about-claude-models-migration-guide]
+[2026-12-02 11:37:36] [anthropic/news] https://www.anthropic.com/news
+[2026-12-02 11:37:39]   -> CHANGE [anthropic/news] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\anthropic\news\changes\2026-12-02.md
+[2026-12-02 11:37:40]   WARN screenshot produced no file
+[2026-12-02 11:37:40]   crawl mode (host scope): 43 in-scope links found, crawling up to 5
+[2026-12-02 11:37:42]   -> no change [anthropic/news/www-anthropic-com]
+[2026-12-02 11:37:44]   -> no change [anthropic/news/www-anthropic-com-claude-fable-and-mythos-5-2]
+[2026-12-02 11:37:46]   -> no change [anthropic/news/www-anthropic-com-claude-haiku-5-5]
+[2026-12-02 11:37:48]   -> no change [anthropic/news/www-anthropic-com-claude-opus-5-5]
+[2026-12-02 11:37:50]   -> no change [anthropic/news/www-anthropic-com-claude-sonnet-5-5]
+[2026-12-02 11:37:50] [openai/api-changelog] https://platform.openai.com/docs/changelog
+[2026-12-02 11:38:14]   ERROR fetching https://platform.openai.com/docs/changelog : 基础连接已经关闭: 发送时发生错误。
+[2026-12-02 11:38:14] [openai/news] https://openai.com/news/
+[2026-12-02 11:38:36]   -> CHANGE [openai/news] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\openai\news\changes\2026-12-02.md
+[2026-12-02 11:38:37]   WARN screenshot produced no file
+[2026-12-02 11:38:37]   crawl mode (host scope): 117 in-scope links found, crawling up to 5
+[2026-12-02 11:38:40]   -> CHANGE [openai/news/openai-com] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\openai\news\pages\openai-com\changes\2026-12-02.md
+[2026-12-02 11:38:41]   WARN screenshot produced no file
+[2026-12-02 11:38:43]   -> no change [openai/news/openai-com-about]
+[2026-12-02 11:38:45]   -> no change [openai/news/openai-com-academy]
+[2026-12-02 11:38:47]   -> CHANGE [openai/news/openai-com-am-et-news] diff -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\openai\news\pages\openai-com-am-et-news\changes\2026-12-02.md
+[2026-12-02 11:38:48]   WARN screenshot produced no file
+[2026-12-02 11:38:51]   -> no change [openai/news/openai-com-api]
+[2026-12-02 11:38:51] ==== Crawl done: OK=93 FAIL=10 CHANGED=17 UNCHANGED=76 PAGES=101 SUBPAGES=83 ====
+[2026-12-02 11:38:52] Summary -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\summary\2026-12-02.md
+[2026-12-02 11:38:59] Dashboard -> C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls\index.html
+[2026-12-02 11:38:59] 

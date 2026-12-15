@@ -1,0 +1,9 @@
+[2026-12-15 03:25:15] ==== Crawl start: 2026-12-15_03-25-15 ====
+[2026-12-15 03:25:15] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-12-15 03:25:15] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-12-15 03:25:15] Loaded 0 sites
+[2026-12-15 03:25:15] ERROR: no sites configured.
+[2026-12-15 03:25:15]   Edit the sites.json next to this script and add your target portals to the
+[2026-12-15 03:25:15]   'sites' array, e.g. (copy an entry from the '_example' array and adjust):
+[2026-12-15 03:25:15]     { "company": "acme", "name": "whats-new", "url": "https://developer.acme.com/whats-new", "crawl": true, "maxPages": 6, "scope": "host" }
+[2026-12-15 03:25:15]   See the skill's SKILL.md 'Customize' section for details.

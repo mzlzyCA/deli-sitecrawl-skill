@@ -1,0 +1,30 @@
+[2026-11-29 03:19:55] ==== Crawl start: 2026-11-29_03-19-55 ====
+[2026-11-29 03:19:55] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-29 03:19:55] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-29 03:19:55] Loaded 20 sites
+[2026-11-29 03:19:55] Screenshot browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[2026-11-29 03:19:55] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-29 03:19:57]   -> no change [nvidia/developer]
+[2026-11-29 03:19:57]   crawl mode (host scope): 41 in-scope links found, crawling up to 8
+[2026-11-29 03:20:00]   -> no change [nvidia/developer/developer-nvidia-com-ai-apps-for-rtx-pcs]
+[2026-11-29 03:20:04]   -> no change [nvidia/developer/developer-nvidia-com-blog-faster-scientific-simulations-with-new-fp64-]
+[2026-11-29 03:20:13]   ERROR fetching https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/ : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 03:25:06]   ERROR fetching https://developer.nvidia.com/blog/how-to-run-nvidia-cosmos-3-on-local-ai-devices-using-hugging-face-diffusers/ : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 03:29:36]   ERROR fetching https://developer.nvidia.com/blog/keep-distributed-training-running-with-automated-workload-recovery/ : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 03:34:36]   ERROR fetching https://developer.nvidia.com/blog/prepare-market-data-for-forecasting-with-nvidia-megatron-core/ : 无法连接到远程服务器
+[2026-11-29 03:40:05]   ERROR fetching https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/ : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 03:44:06]   ERROR fetching https://developer.nvidia.com/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools/ : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 03:44:06] [nvidia/cudnn] https://developer.nvidia.com/cudnn
+[2026-11-29 03:47:41]   -> no change [nvidia/cudnn]
+[2026-11-29 03:47:41]   crawl mode (host scope): 11 in-scope links found, crawling up to 4
+[2026-11-29 04:21:38]   ERROR fetching https://developer.nvidia.com/ : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 04:27:07]   ERROR fetching https://developer.nvidia.com/blog/accelerating-transformers-with-nvidia-cudnn-9/ : 无法连接到远程服务器
+[2026-11-29 04:31:37]   ERROR fetching https://developer.nvidia.com/cuda : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 04:36:07]   ERROR fetching https://developer.nvidia.com/cuda/cuda-x-libraries/cudnn : 未能解析此远程名称: 'developer.nvidia.com'
+[2026-11-29 04:36:07] [nvidia/cuda] https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
+[2026-11-29 04:39:36]   ERROR fetching https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html : 未能解析此远程名称: 'docs.nvidia.com'
+[2026-11-29 04:39:36] [nvidia/nim] https://docs.nvidia.com/nim/
+[2026-11-29 04:43:36]   ERROR fetching https://docs.nvidia.com/nim/ : 无法连接到远程服务器
+[2026-11-29 04:43:36] [nvidia/llms-txt] https://docs.nvidia.com/llms.txt
+[2026-11-29 04:47:36]   ERROR fetching https://docs.nvidia.com/llms.txt : 未能解析此远程名称: 'docs.nvidia.com'
+[2026-11-29 04:47:36] [amd/rocm-hub] https://www.amd.com/en/developer/resources/rocm-hub.html

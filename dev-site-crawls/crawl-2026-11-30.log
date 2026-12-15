@@ -1,0 +1,9 @@
+[2026-11-30 03:08:48] ==== Crawl start: 2026-11-30_03-08-48 ====
+[2026-11-30 03:08:48] Config: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\.trae\skills\dev-site-crawler\config\sites.json
+[2026-11-30 03:08:48] Output: C:\Users\admin1\test\261105\reports\TrendAnalysis26-27\dev-site-crawls
+[2026-11-30 03:08:48] Loaded 20 sites
+[2026-11-30 03:08:48] Screenshot browser: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[2026-11-30 03:08:48] [nvidia/developer] https://developer.nvidia.com/
+[2026-11-30 03:08:51]   -> no change [nvidia/developer]
+[2026-11-30 03:08:51]   crawl mode (host scope): 41 in-scope links found, crawling up to 8
+[2026-11-30 03:08:55]   -> no change [nvidia/developer/developer-nvidia-com-ai-apps-for-rtx-pcs]
