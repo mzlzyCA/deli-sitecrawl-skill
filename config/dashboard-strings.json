@@ -30,6 +30,10 @@
   "monthTagDistTitle": "标签分布",
   "insBoldKeys": ["摘要：", "观点：", "建议："],
   "monthInsightEmpty": "本月洞察撰写中（统计数据自动生成；洞察内容由 AI 写入 insights/YYYY-MM.md 后重建看板即可显示）",
+  "insDraftNote": "本文件为看板构建脚本自动生成的草稿：基于当月数据规则式蒸馏的事实摘要，不含趋势观点与建议。如需精修，让 AI 依据本月 summary 与 changes 数据补充观点与建议后保存，再重建看板（已存在的本文件不会被覆盖）。",
+  "insDraftTagFmt": "本月「{0}」类更新 {1} 条，涉及 {2}；Top 更新：{3}。",
+  "insDraftTopFmt": "{0}（+{1} 行）",
+  "insDraftJoiner": "、",
   "zhNoisePatterns": ["不建议本网站", "最新版本的浏览器", "请考虑通过单击"],
   "companyNames": {
     "nvidia": "NVIDIA",

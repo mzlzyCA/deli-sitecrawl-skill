@@ -1,4 +1,4 @@
-# build-dashboard.ps1 - rebuild dev-site-crawls/index.html from existing data.
+﻿# build-dashboard.ps1 - rebuild dev-site-crawls/index.html from existing data.
 #
 # Output layout: one collapsible <details> row per crawl date, newest date on
 # top; within a day, pages with real changes come first (noise entries last),
@@ -629,11 +629,60 @@ Write-Output ("Dashboard -> " + $htmlFile)
 
 # ================= 4. Monthly insights page (insights.html) =================
 # Stats are computed from $entries (pages with real changes per month and
-# their tag distribution). Insight bullets are NOT auto-generated: they are
-# written by AI/humans into <OutputRoot>/insights/YYYY-MM.md using
-# "## <tag-key>" sections with "- bullet" lines, and rendered here.
+# their tag distribution). Insight bullets: every CLOSED month that has
+# change data but no insights/YYYY-MM.md file yet gets a rule-based factual
+# auto-draft written below (drafts are never regenerated/overwritten once
+# the file exists, so AI/human refinements stay). AI/humans refine the file
+# using "## <tag-key>" sections with "- bullet" lines, rendered here.
 
 $insTagOrder = $tagKeysOrdered
+
+# ---- Auto-draft monthly insights: runs on every rebuild, so the first crawl
+# (or rebuild) in a new month drafts the previous closed month automatically.
+# One factual bullet per tag: update count, companies involved, top updates
+# by added-line count. Current (still-open) month is skipped; noise entries
+# and first-capture baselines are excluded. ----
+$curMonth = (Get-Date -Format 'yyyy-MM')
+$insDir = Join-Path $OutputRoot 'insights'
+$draftMonths = @{}
+foreach ($e in $entries) {
+    if ($e.IsInitial) { continue }
+    $em = $e.Date.Substring(0, 7)
+    if (-not $draftMonths.ContainsKey($em)) { $draftMonths[$em] = New-Object System.Collections.Generic.List[object] }
+    $draftMonths[$em].Add($e)
+}
+foreach ($em in @($draftMonths.Keys)) {
+    if ($em -ge $curMonth) { continue }          # only closed months get a draft
+    $draftFile = Join-Path $insDir ($em + '.md')
+    if (Test-Path $draftFile) { continue }       # never overwrite existing work
+    $me = $draftMonths[$em]
+    $sbIns = New-Object System.Text.StringBuilder
+    [void]$sbIns.AppendLine(('# Monthly Insights Draft - ' + $em))
+    [void]$sbIns.AppendLine('')
+    [void]$sbIns.AppendLine(('> ' + $S.insDraftNote))
+    [void]$sbIns.AppendLine('')
+    foreach ($tk in $tagKeysOrdered) {
+        if ($tk -eq 'noise') { continue }
+        $tagged = @($me | Where-Object { @($_.Tags) -contains $tk -and -not $_.Noise })
+        if ($tagged.Count -eq 0) { continue }
+        $coSet = @{}
+        foreach ($te in $tagged) { $coSet[$te.Company] = $true }
+        $coNames = @()
+        foreach ($co in @($coSet.Keys)) {
+            $coProp = $S.companyNames.PSObject.Properties[$co]
+            if ($coProp) { $coNames += [string]$coProp.Value } else { $coNames += $co }
+        }
+        $topParts = @()
+        $top = @($tagged | Sort-Object -Property @{ Expression = 'Added'; Descending = $true } | Select-Object -First 2)
+        foreach ($te in $top) { $topParts += ($S.insDraftTopFmt -f $te.DisplayZh, $te.Added) }
+        [void]$sbIns.AppendLine(('## ' + $tk))
+        [void]$sbIns.AppendLine(('- ' + ($S.insDraftTagFmt -f $tagName[$tk], $tagged.Count, ($coNames -join $S.insDraftJoiner), ($topParts -join $S.insDraftJoiner))))
+        [void]$sbIns.AppendLine('')
+    }
+    if (-not (Test-Path $insDir)) { New-Item -ItemType Directory -Path $insDir | Out-Null }
+    [System.IO.File]::WriteAllText($draftFile, $sbIns.ToString(), $Utf8)
+    Write-Output ("Insight draft -> " + $draftFile)
+}
 
 # months that have data (from change entries)
 $insMonths = New-Object System.Collections.Generic.List[string]

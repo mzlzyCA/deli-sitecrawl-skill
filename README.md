@@ -62,11 +62,13 @@ AI 会改 `config/dashboard-strings.json`（标签规则、中文名、优先级
 
 ### 5. 月度洞察
 
-每月让 AI 读当月数据写洞察即可：
+**每月自动成稿**：月份切换后首次爬取/重建看板时，`build-dashboard.ps1` 会自动为上月写一份事实草稿到 `insights/YYYY-MM.md`（每标签一条：更新条数、涉及厂商、Top 更新），月度页当天就有内容可看，全程无人值守。草稿只写一次，之后永不覆盖。
 
-> 读这个月的爬取数据与 diff，写一份 insights/2026-12.md 月度洞察
+想要更深入的观点与建议时，让 AI 精修：
 
-AI 会按「摘要：…观点：…建议：…」三段结构分标签写入，再重建看板就能在月度页看到。
+> 读这个月的爬取数据与 diff，把 insights/2026-12.md 的草稿精修成带观点与建议的洞察
+
+AI 会按「摘要：…观点：…建议：…」三段结构分标签改写，再重建看板就能在月度页看到。
 
 ## 输出目录
 
@@ -78,7 +80,7 @@ dev-site-crawls/
 ├── insights.html                      # 月度统计与洞察看板
 ├── crawl-YYYY-MM-DD.log               # 每日抓取日志
 ├── summary/YYYY-MM-DD.md              # 每日更新摘要
-├── insights/YYYY-MM.md                # 月度洞察（AI 撰写）
+├── insights/YYYY-MM.md                # 月度洞察（月初自动草稿，可让 AI 精修）
 └── <company>/<site>/
     ├── snapshots/YYYY-MM-DD.md        # 页面快照（保留 60 天）
     ├── changes/YYYY-MM-DD.md          # 有变化时生成的 Diff

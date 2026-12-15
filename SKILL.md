@@ -38,7 +38,7 @@ dev-site-crawls/                       # 数据输出根目录（运行时自动
 ├── index.html                         # 可视化看板（每次爬取后自动重建）
 ├── crawl-YYYY-MM-DD.log               # 每日运行日志
 ├── summary/YYYY-MM-DD.md              # 每日更新汇总（bullet point，方便人看）
-├── insights/YYYY-MM.md                # 月度洞察（AI 撰写，按标签分段）
+├── insights/YYYY-MM.md                # 月度洞察（月初自动生成事实草稿，可由 AI 精修）
 └── <company>/                         # 每个站点一个子目录（来自 sites.json 配置）
     └── <site>/
         ├── snapshots/YYYY-MM-DD.md    # 当日整页快照（保留 60 天，自动清理）
@@ -332,11 +332,11 @@ schtasks /query /tn "DevSiteCrawler-Daily" /v /fo list
 与每日看板同源重建（顶部 tab 互相切换），按月份聚合展示趋势总结：
 
 - **月度统计（自动）**：每月卡片显示"N 个页面有变更 / N 家厂商"徽章 + 标签分布 chips（模型更新 ×N、文档改版 ×N…，按数量降序），从当日 changes 数据实时计算，无需人工维护
-- **洞察内容（AI 撰写）**：前瞻性 bullet 按标签分组，主题贴向生态社区发展方向、AI 时代 UI 改版趋势、Agent 时代信息获取方式；**不是脚本自动生成**，由 AI/人工写入 `dev-site-crawls/insights/YYYY-MM.md` 后重建看板即可显示
-- 洞察文件格式：`## <tag-key>`（如 `## model`、`## aicommunity`，与 dashboard-strings.json 的 tags 键一致）分段，段内每行 `- 中文要点`；未知 key 原样显示，渲染顺序按 tags 数组顺序（即标签优先级）
+- **洞察草稿（自动生成）**：每次重建看板时，凡"已完结月份"（早于当前月份）有变更数据却还没有 `insights/YYYY-MM.md` 的，`build-dashboard.ps1` 会自动写一份**规则式事实草稿**（每标签一条 bullet：更新条数、涉及厂商、新增行数 Top2 更新）；草稿只写一次，文件已存在（含 AI 精修版）永不覆盖。因此每月第一天首次爬取/重建时，上月洞察自动成稿，无需任何人工介入
+- **洞察内容（AI 精修）**：前瞻性 bullet 按标签分组，主题贴向生态社区发展方向、AI 时代 UI 改版趋势、Agent 时代信息获取方式；自动草稿只有事实摘要、没有观点与建议，用户希望更深入时可让 AI 基于上月 summary 与 changes 精修 `dev-site-crawls/insights/YYYY-MM.md`，再跑一次 `build-dashboard.ps1` 即可显示
+- 洞察文件格式：`## <tag-key>`（如 `## model`、`## aicommunity`，与 dashboard-strings.json 的 tags 键一致）分段，段内每行 `- 中文要点`；未知 key 原样显示，渲染顺序按 tags 数组顺序（即标签优先级）；草稿模板文案（说明行、bullet 格式串）外置于 `dashboard-strings.json`（`insDraftNote` / `insDraftTagFmt` 等）
 - **条目撰写规范**：每条按「摘要：…观点：…建议：…」三段结构成文（事实概括 → 趋势判断 → 行动建议），纯中文表达、避免中英夹杂（产品名等专有名词可保留原文）；「摘要：」「观点：」「建议：」三个关键词在页面上自动加粗（关键词表 `insBoldKeys` 外置于 strings）
-- 无洞察文件的月份显示统计 + "撰写中"提示；月度页面相关文案（标题/副标题/徽章）外置于 `dashboard-strings.json`
-- 每月月初值得让 AI 阅读上月 summary 与 changes 后撰写/更新 `insights/YYYY-MM.md`，再跑一次 `build-dashboard.ps1`
+- 无洞察文件的当前/未来月份显示统计 + "撰写中"提示；月度页面相关文案（标题/副标题/徽章）外置于 `dashboard-strings.json`
 
 ## 注意事项
 
