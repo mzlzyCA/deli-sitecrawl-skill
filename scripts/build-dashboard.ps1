@@ -315,107 +315,96 @@ foreach ($e in $entries) {
     $companySet[(($e.DiffRel -split '/')[0])] = $true
 }
 
-# ---- Tag colors: known keys keep their tuned palette; user-added keys cycle
-# through a preset pool by config order. CSS is generated per run so every tag
-# in dashboard-strings.json (default, added or renamed) renders with its own
-# color automatically - no hardcoded per-tag CSS in this file. ----
-$tagColorMap = @{
-    model      = @('#fde2ec', '#be1867')
-    release    = @('#ffe9d6', '#b35900')
-    newproduct = @('#f3e8ff', '#7c3aed')
-    aicommunity= @('#e4f8d8', '#2e7d32')
-    aiproduct  = @('#cffafe', '#0e7490')
-    docs       = @('#d9f2ee', '#0d7a68')
-    blog       = @('#e3f0ff', '#0a5bb5')
-    event      = @('#fff3c4', '#8a6d00')
-    news       = @('#ede7f6', '#5e35b1')
-    noise      = @('#f0f0f0', '#9ca3af')
-}
-$extraPalette = @(
-    @('#e0f2fe', '#0369a1'), @('#fef3c7', '#92400e'), @('#dcfce7', '#15803d'),
-    @('#fae8ff', '#86198f'), @('#e0e7ff', '#3730a3'), @('#cffadf', '#065f46'),
-    @('#ffe4e6', '#9f1239'), @('#ecfeff', '#155e75'), @('#ede9fe', '#5b21b6'),
-    @('#f0fdfa', '#0f766e')
-)
+# ---- Tag colors: three hues only (blue / green / yellow), each at several
+# alpha tiers. Hue rotates by config order, alpha deepens every 3 tags, so
+# every tag in dashboard-strings.json renders a distinct tint inside the
+# 3-color palette. CSS is generated per run - no hardcoded per-tag CSS. ----
+$hueRgb = @('0,82,217', '0,158,102', '255,178,0')
+$hueText = @('#0052d9', '#0c8a5f', '#a16207')
+$alphaTiers = @(0.10, 0.16, 0.24)
 $tagCss = New-Object System.Text.StringBuilder
-$extraIdx = 0
+$i = 0
 foreach ($k in $tagKeysOrdered) {
-    $c = $tagColorMap[$k]
-    if (-not $c) { $c = $extraPalette[$extraIdx % $extraPalette.Count]; $extraIdx++ }
-    [void]$tagCss.AppendLine('.' + $tagClass[$k] + '{background:' + $c[0] + ';color:' + $c[1] + '}')
+    $hue = $i % 3
+    $tier = [int][math]::Floor($i / 3) % $alphaTiers.Count
+    [void]$tagCss.AppendLine('.' + $tagClass[$k] + '{background:rgba(' + $hueRgb[$hue] + ',' + $alphaTiers[$tier] + ');color:' + $hueText[$hue] + '}')
+    $i++
 }
 # built-in UI marks (not part of the configurable tags array)
-[void]$tagCss.AppendLine('.tag-initial{background:#e8e8e8;color:#555}')
-[void]$tagCss.AppendLine('.tag-sub{background:#f0f4ff;color:#64748b;border:1px solid #e2e8f0}')
+[void]$tagCss.AppendLine('.tag-initial{background:rgba(100,116,139,.14);color:#5a6b85}')
+[void]$tagCss.AppendLine('.tag-sub{background:rgba(0,82,217,.08);color:#44689e;border:1px solid rgba(0,82,217,.18)}')
 # neutral fallback for keys that no longer have a definition (e.g. stale
 # "## <key>" sections in an old insights/*.md)
-[void]$tagCss.AppendLine('.tag-fallback{background:#eef0f3;color:#4b5563}')
+[void]$tagCss.AppendLine('.tag-fallback{background:rgba(100,116,139,.12);color:#6b7280}')
 
-# Shared page CSS (both index.html and insights.html) - ASCII only
+# Shared page CSS (both index.html and insights.html) - ASCII only.
+# Visual language: light blue-gray canvas, white "floor" cards with large
+# rounded corners, thin borders and soft shadows; deep-blue gradient hero
+# carrying a repeating inline-SVG isometric-cube texture (3D pattern).
 $css = @'
-body{font-family:"Segoe UI",system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#f2f3f7;margin:0;color:#1f2328}
-header{background:linear-gradient(135deg,#16213e,#0f3460);color:#fff;padding:28px 32px}
-header h1{margin:0 0 6px;font-size:24px}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#f5f7fc;margin:0;color:#1f2328}
+header{color:#fff;padding:36px 40px 30px;background-color:#0b1e44;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='1'%3E%3Cpath d='M0 60h170M0 130h170M60 0v170M130 0v170'/%3E%3Cpath d='M152 18l14 7-14 7-14-7z' stroke='rgba(255,255,255,0.10)'/%3E%3Cpath d='M10 92l11 5.5-11 5.5-11-5.5z' stroke='rgba(255,255,255,0.08)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M85 34l25 12.5-25 12.5-25-12.5z' fill='rgba(255,255,255,0.16)'/%3E%3Cpath d='M60 46.5l25 12.5v15l-25-12.5z' fill='rgba(255,255,255,0.05)'/%3E%3Cpath d='M110 46.5l-25 12.5v15l25-12.5z' fill='rgba(255,255,255,0.09)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M40 118l16 8-16 8-16-8z' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M24 126l16 8v10l-16-8z' fill='rgba(255,255,255,0.04)'/%3E%3Cpath d='M56 126l-16 8v10l16-8z' fill='rgba(255,255,255,0.07)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M140 108l12 6-12 6-12-6z' fill='rgba(255,255,255,0.10)'/%3E%3Cpath d='M128 114l12 6v8l-12-6z' fill='rgba(255,255,255,0.04)'/%3E%3Cpath d='M152 114l-12 6v8l12-6z' fill='rgba(255,255,255,0.06)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#14396e 0%,#0b1e44 55%,#0a1a3a 100%)}
+header h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
 header p{margin:0;opacity:.75;font-size:13px}
-.meta{display:flex;gap:18px;margin-top:14px;font-size:13px;opacity:.9}
-.meta b{font-size:18px;font-weight:600}
-.wrap{max-width:760px;margin:20px auto 60px;padding:0 16px}
-.day{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(15,23,42,.08);margin-bottom:14px;overflow:hidden}
+.meta{display:flex;gap:22px;margin-top:16px;font-size:13px;opacity:.9}
+.meta b{font-size:20px;font-weight:600}
+.wrap{max-width:900px;margin:24px auto 60px;padding:0 18px}
+.day{background:#fff;border-radius:16px;border:1px solid #e6ebf4;box-shadow:0 4px 16px rgba(13,38,76,.06);margin-bottom:16px;overflow:hidden}
 .day>summary{cursor:pointer;padding:16px 22px;font-size:16px;font-weight:600;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .day>summary::-webkit-details-marker{display:none}
-.day>summary .arrow{transition:transform .2s;font-size:12px;color:#888}
+.day>summary .arrow{transition:transform .2s;font-size:12px;color:#8a94a3}
 .day[open]>summary .arrow{transform:rotate(90deg)}
-.dates{color:#16213e}
-.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:500}
-.b-changed{background:#e1f0ff;color:#0a5bb5}
-.b-nochange{background:#eef0f3;color:#6b7280}
+.dates{color:#14213e}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500}
+.b-changed{background:#e3eeff;color:#0b54d6}
+.b-nochange{background:#eef1f6;color:#6b7280}
 .b-failed{background:#ffe3e3;color:#b91c1c}
-.site{border-top:1px solid #eef0f3;padding:13px 22px}
-.site.sub{background:#fafbfc}
+.site{border-top:1px solid #eef1f6;padding:13px 22px}
+.site.sub{background:#fafbff}
 .site-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.site-name{font-weight:600;font-size:14.5px;color:#16213e}
+.site-name{font-weight:600;font-size:14.5px;color:#14213e}
 .site-count{font-size:12.5px;color:#6b7280}
-.tag{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11.5px;font-weight:500;white-space:nowrap}
-a.difflink{font-size:12px;color:#0a5bb5;text-decoration:none;margin-left:8px;white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:500;white-space:nowrap}
+a.difflink{font-size:12px;color:#0052d9;text-decoration:none;margin-left:8px;white-space:nowrap}
 a.difflink:hover{text-decoration:underline}
 a.urllink{display:inline-flex;align-items:center;margin-left:auto;color:#8a94a3;text-decoration:none;line-height:1}
-a.urllink:hover{color:#0a5bb5}
+a.urllink:hover{color:#0052d9}
 a.urllink svg{width:14px;height:14px;display:block}
 .brief{margin:8px 0 0 0;padding-left:22px;color:#374151;font-size:13.5px}
 .brief li{margin:4px 0;line-height:1.45}
-.brief.none{list-style:none;padding-left:0;color:#9ca3af;font-style:italic}
-.daypoints{margin:14px 22px 2px;background:#f0f6ff;border:1px solid #dbe8fb;border-radius:10px;padding:12px 16px}
-.dp-title{font-size:13px;font-weight:600;color:#0a5bb5;margin-bottom:8px;letter-spacing:.5px}
+.brief.none{list-style:none;padding-left:0;color:#9aa7b8;font-style:italic}
+.daypoints{margin:14px 22px 2px;background:#eef4ff;border:1px solid #d6e3f8;border-radius:12px;padding:12px 16px}
+.dp-title{font-size:13px;font-weight:600;color:#0052d9;margin-bottom:8px;letter-spacing:.5px}
 .dp-row{display:flex;gap:10px;font-size:13px;line-height:1.7;margin:3px 0;align-items:baseline}
-.dp-co{flex:0 0 88px;font-weight:600;color:#16213e}
+.dp-co{flex:0 0 88px;font-weight:600;color:#14213e}
 .dp-items{color:#374151}
-.dp-num{display:inline-block;min-width:20px;color:#0a5bb5;font-weight:600}
+.dp-num{display:inline-block;min-width:20px;color:#0052d9;font-weight:600}
 .dp-items .sep{display:inline-block;width:12px}
-.group{border-top:1px solid #eef0f3;padding:10px 22px;background:#fafbfc}
+.group{border-top:1px solid #eef1f6;padding:10px 22px;background:#f8fafd}
 .group summary{cursor:pointer;font-size:13px;color:#6b7280}
 .group .items{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.group .item{font-size:12px;color:#4b5563;background:#eef0f3;padding:2px 8px;border-radius:8px}
-.empty{color:#9ca3af;text-align:center;padding:40px;font-size:14px}
-footer{text-align:center;color:#9ca3af;font-size:12px;padding:20px}
+.group .item{font-size:12px;color:#4b5563;background:#edf1f7;padding:2px 8px;border-radius:8px}
+.empty{color:#9aa7b8;text-align:center;padding:40px;font-size:14px}
+footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 '@
 
 # Tab navigation (shared by both pages): sticky bar below the header, two
 # equal-width tabs filling the whole width
 $cssTabs = @'
-.tabs{position:sticky;top:0;z-index:50;display:flex;background:#fff;border-bottom:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.tabs{position:sticky;top:0;z-index:50;display:flex;background:#fff;border-bottom:1px solid #e6ebf4;box-shadow:0 2px 8px rgba(15,23,42,.06)}
 .tab{flex:1;text-align:center;padding:15px 0;font-size:16px;font-weight:500;color:#6b7280;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tab:hover{color:#16213e;background:#fafbfc}
-.tab.active{color:#16213e;font-weight:700;border-bottom-color:#16213e}
+.tab:hover{color:#14213e;background:#f8fafd}
+.tab.active{color:#14213e;font-weight:700;border-bottom-color:#0052d9}
 '@
 
 # Monthly insights page specific
 $cssIns = @'
-.ins-stats{margin:12px 22px 2px;background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:10px 14px}
+.ins-stats{margin:12px 22px 2px;background:#f8fafd;border:1px solid #eef2f8;border-radius:12px;padding:10px 14px}
 .ins-chips{display:flex;flex-wrap:wrap;gap:6px}
 .ins-chip .n{opacity:.75;font-weight:600}
 .ins-section{margin:14px 22px 2px}
 .ins-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.ins-h .t{font-weight:600;font-size:15px;color:#16213e}
+.ins-h .t{font-weight:600;font-size:15px;color:#14213e}
 .ins-bullets{margin:0;padding-left:26px;color:#374151;font-size:13px;list-style:disc}
 .ins-bullets li{margin:0 0 16px 0;line-height:1.7}
 .ins-bullets li:last-child{margin-bottom:0}
