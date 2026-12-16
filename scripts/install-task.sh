@@ -1,5 +1,5 @@
 #!/bin/sh
-# dev-site-crawler / install-task.sh
+# deli-sitecrawl-skill / install-task.sh
 # Register the daily crawl on macOS and Linux (Unix counterpart of
 # install-task.ps1 on Windows):
 #   macOS -> LaunchAgent (launchd): daily 02:00; if the Mac was asleep at
@@ -77,8 +77,8 @@ elif [ "$OS" = "Linux" ]; then
     CRON_LINE="$MINUTE $HOUR * * * /bin/sh $CRAWL_SH >> $DATA_DIR/cron.log 2>&1"
     TMP=$(mktemp)
     # drop any previous entry (cron line + its comment), then re-append
-    crontab -l 2>/dev/null | grep -v "dev-site-crawler/scripts/crawl.sh" > "$TMP" || true
-    echo "# dev-site-crawler/scripts/crawl.sh daily crawl" >> "$TMP"
+    crontab -l 2>/dev/null | grep -v "deli-sitecrawl-skill/scripts/crawl.sh" > "$TMP" || true
+    echo "# deli-sitecrawl-skill/scripts/crawl.sh daily crawl" >> "$TMP"
     echo "$CRON_LINE" >> "$TMP"
     crontab "$TMP"
     rm -f "$TMP"

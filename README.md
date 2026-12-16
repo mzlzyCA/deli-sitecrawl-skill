@@ -1,6 +1,6 @@
 # 友商每日更新爬取 Skill
 
-自动抓取你关注的友商开发者动态（What's New、Release Notes、文档、新闻），保存页面快照、高亮变更内容并截取变更画面，最终生成全中文每日看板与月度趋势洞察。
+自动抓取你关注的友商社区站点动态（What's New、Release Notes、文档、新闻），保存页面快照、高亮变更内容并截取变更画面，最终生成全中文每日看板与月度趋势洞察。
 
 - **完全自定义**：不预置任何厂商和标签。追踪谁、怎么分类，全由你决定。
 - **对话式操作**：装好后日常管理靠自然语言对话完成，不用手动改代码或配置文件。
@@ -26,7 +26,7 @@
 将仓库克隆到对应 AI 工具的 `skills` 目录中（以下以 Trae 为例，Claude Code 可放入 `.claude/skills/`）：
 
 ```bash
-git clone https://github.com/mzlzyCA/dev-site-crawler.git .trae/skills/dev-site-crawler
+git clone https://github.com/mzlzyCA/deli-sitecrawl-skill.git .trae/skills/deli-sitecrawl-skill
 ```
 
 Windows 可直接运行；当前 macOS 与 Linux 需先安装 PowerShell 7（可通过 `brew install --cask powershell` 或前往 [aka.ms/powershell](https://aka.ms/powershell) 安装），未来进行 bash 改造。
@@ -49,26 +49,26 @@ AI 会自动更新 `config/sites.json`。后续随时可以用对话调整，例
 
 ```powershell
 # 立即执行一次爬取
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\crawl.ps1
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\crawl.ps1
 
 # 注册定时任务
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\install-task.ps1
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\install-task.ps1
 
 # 卸载定时任务
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\uninstall-task.ps1
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\uninstall-task.ps1
 ```
 
 **macOS / Linux (Shell)**
 
 ```bash
 # 立即执行一次爬取
-sh .trae/skills/dev-site-crawler/scripts/crawl.sh
+sh .trae/skills/deli-sitecrawl-skill/scripts/crawl.sh
 
 # 注册定时任务（可指定时间，如 03:30）
-sh .trae/skills/dev-site-crawler/scripts/install-task.sh 03:30
+sh .trae/skills/deli-sitecrawl-skill/scripts/install-task.sh 03:30
 
 # 卸载定时任务
-sh .trae/skills/dev-site-crawler/scripts/uninstall-task.sh
+sh .trae/skills/deli-sitecrawl-skill/scripts/uninstall-task.sh
 ```
 
 每次爬取完成后会自动更新看板，打开 `dev-site-crawls/index.html` 即可查看。首次爬取仅建立初始基线，没有历史版本可对比，从第二次爬取起才会生成变更差异（Diff）。
@@ -108,7 +108,7 @@ dev-site-crawls/
 ## 文件结构
 
 ```text
-dev-site-crawler/
+deli-sitecrawl-skill/
 ├── SKILL.md                         # Skill 元数据与完整说明（AI 阅读入口）
 ├── README.md                        # 本文件
 ├── docs/                            # 看板截图

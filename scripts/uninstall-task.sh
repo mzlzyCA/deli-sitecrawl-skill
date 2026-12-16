@@ -1,5 +1,5 @@
 #!/bin/sh
-# dev-site-crawler / uninstall-task.sh
+# deli-sitecrawl-skill / uninstall-task.sh
 # Remove the daily crawl schedule on macOS and Linux.
 #   macOS -> unload + delete the LaunchAgent plist
 #   Linux -> strip the cron entry from the user crontab
@@ -20,7 +20,7 @@ else
         exit 1
     fi
     TMP=$(mktemp)
-    crontab -l 2>/dev/null | grep -v "dev-site-crawler/scripts/crawl.sh" > "$TMP" || true
+    crontab -l 2>/dev/null | grep -v "deli-sitecrawl-skill/scripts/crawl.sh" > "$TMP" || true
     crontab "$TMP"
     rm -f "$TMP"
     echo "OK. cron entry removed."

@@ -1,5 +1,5 @@
 {
-  "_comment": "10 家厂商开发者门户 What's New / Release Notes 站点配置。NVIDIA 配置 5 个子站重点追踪。crawl=true 时从种子页提取链接爬取子页面（scope=host 同主域 / scope=domain 同一级域名），maxPages 限制子页面数量。",
+  "_comment": "10 家生态社区门户 What's New / Release Notes 站点配置。NVIDIA 配置 5 个子站重点追踪。crawl=true 时从种子页提取链接爬取子页面（scope=host 同主域 / scope=domain 同一级域名），maxPages 限制子页面数量。",
   "sites": [
     {
       "company": "nvidia",

@@ -1,5 +1,5 @@
 #!/bin/sh
-# dev-site-crawler / crawl.sh
+# deli-sitecrawl-skill / crawl.sh
 # macOS / Linux launcher: locates PowerShell 7 (pwsh) and runs crawl.ps1.
 #
 # Sleep prevention while the crawl runs (Unix counterpart of the Windows
@@ -40,7 +40,7 @@ OS=$(uname -s)
 if [ "$OS" = "Darwin" ] && command -v caffeinate >/dev/null 2>&1; then
     exec caffeinate -is "$PWSH" -NoProfile -File "$CRAWL_PS1"
 elif [ "$OS" = "Linux" ] && command -v systemd-inhibit >/dev/null 2>&1; then
-    exec systemd-inhibit --what=sleep --why "dev-site-crawler daily crawl" \
+    exec systemd-inhibit --what=sleep --why "deli-sitecrawl-skill daily crawl" \
         "$PWSH" -NoProfile -File "$CRAWL_PS1"
 else
     exec "$PWSH" -NoProfile -File "$CRAWL_PS1"

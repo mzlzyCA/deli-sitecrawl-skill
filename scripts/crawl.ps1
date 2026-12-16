@@ -1,5 +1,5 @@
-# dev-site-crawler / crawl.ps1
-# Daily crawl of vendor developer portals: snapshot + diff + change screenshots.
+# deli-sitecrawl-skill / crawl.ps1
+# Daily crawl of community portals: snapshot + diff + change screenshots.
 # Each site optionally crawls sub-pages linked from the seed page
 # (scope: same host by default, or the registrable domain).
 # PowerShell 5 compatible (ASCII-only comments, no backtick continuations)
