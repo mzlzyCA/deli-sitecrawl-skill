@@ -6,10 +6,10 @@
 <title>厂商开发者站点更新看板</title>
 <style>
 body{font-family:"Segoe UI",system-ui,-apple-system,"Microsoft YaHei",sans-serif;background:#f5f7fc;margin:0;color:#1f2328}
-header{color:#fff;padding:36px 40px 30px;background-color:#0b1e44;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='1'%3E%3Cpath d='M0 60h170M0 130h170M60 0v170M130 0v170'/%3E%3Cpath d='M152 18l14 7-14 7-14-7z' stroke='rgba(255,255,255,0.10)'/%3E%3Cpath d='M10 92l11 5.5-11 5.5-11-5.5z' stroke='rgba(255,255,255,0.08)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M85 34l25 12.5-25 12.5-25-12.5z' fill='rgba(255,255,255,0.16)'/%3E%3Cpath d='M60 46.5l25 12.5v15l-25-12.5z' fill='rgba(255,255,255,0.05)'/%3E%3Cpath d='M110 46.5l-25 12.5v15l25-12.5z' fill='rgba(255,255,255,0.09)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M40 118l16 8-16 8-16-8z' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M24 126l16 8v10l-16-8z' fill='rgba(255,255,255,0.04)'/%3E%3Cpath d='M56 126l-16 8v10l16-8z' fill='rgba(255,255,255,0.07)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M140 108l12 6-12 6-12-6z' fill='rgba(255,255,255,0.10)'/%3E%3Cpath d='M128 114l12 6v8l-12-6z' fill='rgba(255,255,255,0.04)'/%3E%3Cpath d='M152 114l-12 6v8l12-6z' fill='rgba(255,255,255,0.06)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#14396e 0%,#0b1e44 55%,#0a1a3a 100%)}
+header{color:#fff;padding:36px 40px 30px;text-align:center;background-color:#0b1e44;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='1'%3E%3Cpath d='M0 60h170M0 130h170M60 0v170M130 0v170'/%3E%3Cpath d='M152 18l14 7-14 7-14-7z' stroke='rgba(255,255,255,0.10)'/%3E%3Cpath d='M10 92l11 5.5-11 5.5-11-5.5z' stroke='rgba(255,255,255,0.08)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M85 34l25 12.5-25 12.5-25-12.5z' fill='rgba(255,255,255,0.16)'/%3E%3Cpath d='M60 46.5l25 12.5v15l-25-12.5z' fill='rgba(255,255,255,0.05)'/%3E%3Cpath d='M110 46.5l-25 12.5v15l25-12.5z' fill='rgba(255,255,255,0.09)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M40 118l16 8-16 8-16-8z' fill='rgba(255,255,255,0.12)'/%3E%3Cpath d='M24 126l16 8v10l-16-8z' fill='rgba(255,255,255,0.04)'/%3E%3Cpath d='M56 126l-16 8v10l16-8z' fill='rgba(255,255,255,0.07)'/%3E%3C/g%3E%3Cg%3E%3Cpath d='M140 108l12 6-12 6-12-6z' fill='rgba(255,255,255,0.10)'/%3E%3Cpath d='M128 114l12 6v8l-12-6z' fill='rgba(255,255,255,0.04)'/%3E%3Cpath d='M152 114l-12 6v8l12-6z' fill='rgba(255,255,255,0.06)'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#14396e 0%,#0b1e44 55%,#0a1a3a 100%)}
 header h1{margin:0 0 6px;font-size:26px;letter-spacing:.5px}
 header p{margin:0;opacity:.75;font-size:13px}
-.meta{display:flex;gap:22px;margin-top:16px;font-size:13px;opacity:.9}
+.meta{display:flex;justify-content:center;gap:22px;margin-top:16px;font-size:13px;opacity:.9}
 .meta b{font-size:20px;font-weight:600}
 .wrap{max-width:900px;margin:24px auto 60px;padding:0 18px}
 .day{background:#fff;border-radius:16px;border:1px solid #e6ebf4;box-shadow:0 4px 16px rgba(13,38,76,.06);margin-bottom:16px;overflow:hidden}
@@ -75,7 +75,7 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <p>每日 02:00 定时爬取自选厂商开发者门户 · 快照 + Diff + 子页面爬取 + 变更截图</p>
 <div class="meta">
 <div><b>30</b> 天记录</div>
-<div><b>313</b> 条变更</div>
+<div><b>338</b> 条变更</div>
 <div><b>10</b> 家公司</div>
 </div></header>
 <nav class="tabs">
@@ -87,8 +87,460 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <summary>
 <span class="arrow">&#9654;</span>
 <span class="dates">2026-12-16</span>
+<span class="badge b-changed">25 个页面有更新</span>
+<span class="badge b-nochange">70 无变化</span>
+<span class="badge b-failed">4 失败</span>
 </summary>
-<div class="empty">暂无数据</div>
+<div class="daypoints">
+<div class="dp-title">今日要点</div>
+<div class="dp-row">
+<span class="dp-co">Anthropic</span>
+<span class="dp-items"><span class="dp-num">1.</span>模型与定价更新<span class="sep"></span><span class="dp-num">2.</span>[AI 产品] Anthropic 新闻<span class="sep"></span><span class="dp-num">3.</span>[文档改版] Claude 平台发布说明</span>
+</div>
+<div class="dp-row">
+<span class="dp-co">OpenAI</span>
+<span class="dp-items"><span class="dp-num">1.</span>[模型更新] OpenAI API 更新日志<span class="sep"></span><span class="dp-num">2.</span>[模型更新] OpenAI 新闻<span class="sep"></span><span class="dp-num">3.</span>[AI 产品] OpenAI 新闻</span>
+</div>
+<div class="dp-row">
+<span class="dp-co">AMD</span>
+<span class="dp-items"><span class="dp-num">1.</span>[社区 AI 相关] AMD ROCm 开发者中心</span>
+</div>
+<div class="dp-row">
+<span class="dp-co">NVIDIA</span>
+<span class="dp-items"><span class="dp-num">1.</span>[社区 AI 相关] NVIDIA 文档总索引 llms.txt<span class="sep"></span><span class="dp-num">2.</span>[社区 AI 相关] cuDNN 产品页<span class="sep"></span><span class="dp-num">3.</span>[社区 AI 相关] NVIDIA 开发者门户</span>
+</div>
+<div class="dp-row">
+<span class="dp-co">Apple</span>
+<span class="dp-items"><span class="dp-num">1.</span>[社区 AI 相关] Apple 开发者门户<span class="sep"></span><span class="dp-num">2.</span>[AI 产品] Apple 新闻室<span class="sep"></span><span class="dp-num">3.</span>[站点资讯] Apple 新闻室</span>
+</div>
+<div class="dp-row">
+<span class="dp-co">Qualcomm</span>
+<span class="dp-items"><span class="dp-num">1.</span>[站点资讯] Qualcomm</span>
+</div>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="anthropic/claude-release-notes">Claude 平台发布说明</span>
+<span class="tag tag-model">模型更新</span>
+<span class="tag tag-release">产品发版</span>
+<span class="tag tag-newproduct">新产品发布</span>
+<span class="tag tag-docs">文档改版</span>
+<span class="site-count">+853 / -277</span>
+<a class="urllink" href="https://docs.anthropic.com/en/release-notes/overview" target="_blank" rel="noopener" title="https://docs.anthropic.com/en/release-notes/overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="anthropic/claude-release-notes/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Claude Platform release notes - Claude Platform Docs</li>
+<li>Claude Platform Docs</li>
+<li>模型与定价更新</li>
+<li>SDK / CLI / 库 更新</li>
+<li>Claude API 技能更新</li>
+</ul>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="openai/api-changelog">OpenAI API 更新日志</span>
+<span class="tag tag-model">模型更新</span>
+<span class="tag tag-release">产品发版</span>
+<span class="tag tag-docs">文档改版</span>
+<span class="site-count">+75 / -8</span>
+<a class="urllink" href="https://platform.openai.com/docs/changelog" target="_blank" rel="noopener" title="https://platform.openai.com/docs/changelog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="openai/api-changelog/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Home API ChatGPT Docs Use cases Training Resources Resources</li>
+<li>Persistent reasoning</li>
+<li>Audio understanding</li>
+<li>Video understanding</li>
+<li>Security and Guardrails</li>
+</ul>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="anthropic/news">Anthropic 新闻</span>
+<span class="tag tag-aiproduct">AI 产品</span>
+<span class="site-count">+18 / -18</span>
+<a class="urllink" href="https://www.anthropic.com/news" target="_blank" rel="noopener" title="https://www.anthropic.com/news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="anthropic/news/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine</li>
+<li>Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded.</li>
+<li>Policy principles for embedding independent evaluators in frontier AI companies</li>
+<li>Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.</li>
+</ul>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="nvidia/llms-txt">NVIDIA 文档总索引 llms.txt</span>
+<span class="tag tag-aicommunity">社区 AI 相关</span>
+<span class="tag tag-docs">文档改版</span>
+<span class="site-count">+13 / -1</span>
+<a class="urllink" href="https://docs.nvidia.com/llms.txt" target="_blank" rel="noopener" title="https://docs.nvidia.com/llms.txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/llms-txt/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>&gt; Collection of NVIDIA Technical Documentation llms.txt files for AI user agents. Content is in English and listed in alphabetical order. Last updated 15 December 2026</li>
+<li>NVIDIA Holoscan for Media</li>
+<li>[NVIDIA Holoscan for Media](https://docs.nvidia.com/holoscan-for-media/llms.txt)</li>
+<li>NVIDIA Mission Control</li>
+<li>&gt; Software suite for operating and managing NVIDIA AI factories, covering rack bring-up, cluster installation, workload orchestration, and monitoring.</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="amd/rocm-hub/www-amd-com-en-blogs-html">AMD ROCm 开发者中心 - AMD 博客列表</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-aicommunity">社区 AI 相关</span>
+<span class="tag tag-blog">最新博客</span>
+<span class="site-count">+12 / -12</span>
+<a class="urllink" href="https://www.amd.com/en/blogs.html" target="_blank" rel="noopener" title="https://www.amd.com/en/blogs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="amd/rocm-hub/pages/www-amd-com-en-blogs-html/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>The Workloads Behind Every Agent: 6th Gen AMD EPYC™ Server CPUs Lead Across the Data Center</li>
+<li>Discover how AMD EPYC™ 9006 Series Server CPUs power agentic AI, enterprise, cloud, and HPC workloads with industry-leading performance.</li>
+<li>SimOpus Modeling Agentic LLM Inference Performance on AMD GPUs</li>
+<li>Explore how SimOpus uses AMD Instinct GPU measurements to model agentic LLM inference and compare latency and throughput on CPUs before hardware testi…</li>
+<li>Teaching a Robot Arm to Stack Blocks: Imitation Learning with π0.5 on AMD GPUs — ROCm Blogs</li>
+</ul>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="openai/news">OpenAI 新闻</span>
+<span class="tag tag-aiproduct">AI 产品</span>
+<span class="site-count">+12 / -12</span>
+<a class="urllink" href="https://openai.com/news/" target="_blank" rel="noopener" title="https://openai.com/news/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="openai/news/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>The judgement bubble</li>
+<li>Intelligence AgeDec 15, 2026</li>
+<li>Dynamic Weird Machine Programming</li>
+<li>ResearchDec 15, 2026</li>
+<li>AI use is accelerating. So is the gap between companies.</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="apple/newsroom-developer/www-apple-com">Apple 新闻室 - Apple 官网首页</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-news">站点资讯</span>
+<span class="site-count">+7 / -7</span>
+<a class="urllink" href="https://www.apple.com/" target="_blank" rel="noopener" title="https://www.apple.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="apple/newsroom-developer/pages/www-apple-com/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Last-minute gifts they’ll love.</li>
+<li>There’s still time to find something perfect this holiday.</li>
+<li>ComedyVince Vaughn finds trouble on the shady side of paradise.</li>
+<li>Crime2 Critics Choice Award Nominations</li>
+<li>AnimationDash along with Snoopy to earn a spot at the top of Santa’s nice list.</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="openai/news/openai-com">OpenAI 新闻 - 首页</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-model">模型更新</span>
+<span class="site-count">+7 / -5</span>
+<a class="urllink" href="https://openai.com/" target="_blank" rel="noopener" title="https://openai.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="openai/news/pages/openai-com/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Learn about ChatGPT BusinessTalk with ChatGPT(opens in a new window)ResearchAPI PlatformMore</li>
+<li>ProductDec 14, 2026</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="amd/rocm-hub/www-amd-com-en-html">AMD ROCm 开发者中心 - AMD 新闻列表</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-aicommunity">社区 AI 相关</span>
+<span class="site-count">+4 / -4</span>
+<a class="urllink" href="https://www.amd.com/en.html" target="_blank" rel="noopener" title="https://www.amd.com/en.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="amd/rocm-hub/pages/www-amd-com-en-html/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>AMD Hyperloom Expands to Select Radeon GPUs and Ryzen AI Max</li>
+<li>A component of the AMD ROCm.AI software platform, Hyperloom uses AI agents to speed up inference.</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="openai/news/openai-com-academy">OpenAI 新闻 - 学院页</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-model">模型更新</span>
+<span class="site-count">+4 / -4</span>
+<a class="urllink" href="https://openai.com/academy/" target="_blank" rel="noopener" title="https://openai.com/academy/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="openai/news/pages/openai-com-academy/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Learn how to get started with ChatGPT and use it for everyday work.</li>
+<li>ChatGPT and Codex</li>
+<li>Documentation and guides for using ChatGPT and Codex.</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="apple/newsroom-developer/www-apple-com-airpods">Apple 新闻室 - airpods</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-aiproduct">AI 产品</span>
+<span class="site-count">+3 / -1</span>
+<a class="urllink" href="https://www.apple.com/airpods/" target="_blank" rel="noopener" title="https://www.apple.com/airpods/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="apple/newsroom-developer/pages/www-apple-com-airpods/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Order by 12/22 for free delivery of in-stock items by 12/24. See checkout for specific delivery dates and options.</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="nvidia/developer/developer-nvidia-com-blog-reduce-decision-model-latency-for-agent-secu">NVIDIA 开发者门户 - 博客：reduce-decision-model-latency-for-agent-secu</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-aiproduct">AI 产品</span>
+<span class="tag tag-blog">最新博客</span>
+<span class="site-count">+2 / -2</span>
+<a class="urllink" href="https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/" target="_blank" rel="noopener" title="https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/developer/pages/developer-nvidia-com-blog-reduce-decision-model-latency-for-agent-secu/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="nvidia/developer/developer-nvidia-com-blog-whats-new-for-game-developers-ai-animation-a">NVIDIA 开发者门户 - 博客：whats-new-for-game-developers-ai-animation-a</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-blog">最新博客</span>
+<span class="site-count">+2 / -2</span>
+<a class="urllink" href="https://developer.nvidia.com/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools-2/" target="_blank" rel="noopener" title="https://developer.nvidia.com/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools-2/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/developer/pages/developer-nvidia-com-blog-whats-new-for-game-developers-ai-animation-a/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="nvidia/nim/docs-nvidia-com">NIM 推理微服务文档 - NVIDIA 文档首页</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-aiproduct">AI 产品</span>
+<span class="tag tag-docs">文档改版</span>
+<span class="site-count">+2 / -7</span>
+<a class="urllink" href="https://docs.nvidia.com/?f3=0000018b-8cb9-d77c-a19f-defb48070000&amp;s=0" target="_blank" rel="noopener" title="https://docs.nvidia.com/?f3=0000018b-8cb9-d77c-a19f-defb48070000&amp;s=0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/nim/pages/docs-nvidia-com/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="nvidia/cudnn/developer-nvidia-com">cuDNN 产品页 - 开发者首页</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-aicommunity">社区 AI 相关</span>
+<span class="site-count">+2 / -2</span>
+<a class="urllink" href="https://developer.nvidia.com/" target="_blank" rel="noopener" title="https://developer.nvidia.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/cudnn/pages/developer-nvidia-com/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</li>
+</ul>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="nvidia/developer">NVIDIA 开发者门户</span>
+<span class="tag tag-aicommunity">社区 AI 相关</span>
+<span class="site-count">+2 / -2</span>
+<a class="urllink" href="https://developer.nvidia.com/" target="_blank" rel="noopener" title="https://developer.nvidia.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/developer/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</li>
+</ul>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="apple/developer">Apple 开发者门户</span>
+<span class="tag tag-aicommunity">社区 AI 相关</span>
+<span class="site-count">+1 / -1</span>
+<a class="urllink" href="https://developer.apple.com/" target="_blank" rel="noopener" title="https://developer.apple.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="apple/developer/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Performance is the feature | Agentic coding practice (Episode 4)</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="anthropic/claude-release-notes/docs-anthropic-com-docs-en-about-claude-models-migration-guide">Claude 平台发布说明 - Claude 文档：models-migration-guide</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-docs">文档改版</span>
+<span class="site-count">+1 / -1</span>
+<a class="urllink" href="https://docs.anthropic.com/docs/en/about-claude/models/migration-guide" target="_blank" rel="noopener" title="https://docs.anthropic.com/docs/en/about-claude/models/migration-guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="anthropic/claude-release-notes/pages/docs-anthropic-com-docs-en-about-claude-models-migration-guide/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Search⌘ KCtrl K</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="anthropic/claude-release-notes/docs-anthropic-com-docs-en-about-claude-model-deprecations">Claude 平台发布说明 - Claude 文档：model-deprecations</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-docs">文档改版</span>
+<span class="site-count">+1 / -1</span>
+<a class="urllink" href="https://docs.anthropic.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener" title="https://docs.anthropic.com/docs/en/about-claude/model-deprecations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="anthropic/claude-release-notes/pages/docs-anthropic-com-docs-en-about-claude-model-deprecations/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Search⌘ KCtrl K</li>
+</ul>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="apple/newsroom-developer/www-apple-com-accessibility">Apple 新闻室 - accessibility</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-aiproduct">AI 产品</span>
+<span class="site-count">+1 / -1</span>
+<a class="urllink" href="https://www.apple.com/accessibility/" target="_blank" rel="noopener" title="https://www.apple.com/accessibility/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="apple/newsroom-developer/pages/www-apple-com-accessibility/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="nvidia/developer/developer-nvidia-com-blog-enable-reasoning-based-robotic-navigation-wi">NVIDIA 开发者门户 - 博客：enable-reasoning-based-robotic-navigation-wi</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-blog">最新博客</span>
+<span class="site-count">+1 / -1</span>
+<a class="urllink" href="https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/" target="_blank" rel="noopener" title="https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/developer/pages/developer-nvidia-com-blog-enable-reasoning-based-robotic-navigation-wi/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="anthropic/claude-release-notes/docs-anthropic-com-docs-en-about-claude-api-credits-for-subscribers">Claude 平台发布说明 - Claude 文档：api-credits-for-subscribers</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-docs">文档改版</span>
+<span class="site-count">+1 / -1</span>
+<a class="urllink" href="https://docs.anthropic.com/docs/en/about-claude/api-credits-for-subscribers" target="_blank" rel="noopener" title="https://docs.anthropic.com/docs/en/about-claude/api-credits-for-subscribers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="anthropic/claude-release-notes/pages/docs-anthropic-com-docs-en-about-claude-api-credits-for-subscribers/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>Search⌘ KCtrl K</li>
+</ul>
+</div>
+<div class="site">
+<div class="site-head">
+<span class="site-name" title="qualcomm/ai-hub">Qualcomm AI Hub</span>
+<span class="tag tag-news">站点资讯</span>
+<span class="site-count">+0 / -1</span>
+<a class="urllink" href="https://aihub.qualcomm.com/" target="_blank" rel="noopener" title="https://aihub.qualcomm.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="qualcomm/ai-hub/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+</div>
+<div class="site sub">
+<div class="site-head">
+<span class="site-name" title="nvidia/developer/developer-nvidia-com-blog-nvidia-nemotron-3-5-decision-brings-fast-acc">NVIDIA 开发者门户 - 博客：nvidia-nemotron-3-5-decision-brings-fast-acc</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-initial">首次收录</span>
+<span class="tag tag-blog">最新博客</span>
+<span class="site-count">基线</span>
+<a class="urllink" href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener" title="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="nvidia/developer/pages/developer-nvidia-com-blog-nvidia-nemotron-3-5-decision-brings-fast-acc/changes/2026-12-16.md">Diff &rarr;</a>
+</div>
+<ul class="brief">
+<li>首次抓取，建立基线，暂无差异信息</li>
+</ul>
+</div>
+<div class="site sub"><div class="site-head">
+<span class="site-name" title="openai/news/openai-com-am-et-news">OpenAI 新闻 - 新闻页</span>
+<span class="tag tag-sub">子页</span>
+<span class="tag tag-noise">噪音</span>
+<span class="site-count">+12 / -12</span>
+<a class="urllink" href="https://openai.com/am-ET/news/" target="_blank" rel="noopener" title="https://openai.com/am-ET/news/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+<a class="difflink" href="openai/news/pages/openai-com-am-et-news/changes/2026-12-16.md">Diff &rarr;</a>
+</div></div>
+<details class="group">
+<summary>4 个页面抓取失败</summary>
+<div class="items">
+<span class="item">https://ai.google.dev/prompts/new_chat?utm_source=pwa&amp;utm_medium=homescreen&amp;lfhs=2</span>
+<span class="item">https://docs.anthropic.com/</span>
+<span class="item">Intel oneAPI 总览页</span>
+<span class="item">Intel oneAPI 工具包</span>
+</div></details>
+<details class="group">
+<summary>70 个页面无变化</summary>
+<div class="items">
+<span class="item">amd/rocm-hub</span>
+<span class="item">amd/rocm-hub/www-amd-com-de-developer-resources-rocm-hub-html</span>
+<span class="item">amd/rocm-hub/www-amd-com-en-corporate-careers-html</span>
+<span class="item">amd/rocm-hub/www-amd-com-en-corporate-contacts-html</span>
+<span class="item">amd/rocm-hub/www-amd-com-en-corporate-html</span>
+<span class="item">amd/rocm-release-notes</span>
+<span class="item">amd/rocm-release-notes/rocm-docs-amd-com</span>
+<span class="item">amd/rocm-release-notes/rocm-docs-amd-com-en-latest</span>
+<span class="item">amd/rocm-release-notes/rocm-docs-amd-com-en-latest-about-license-html</span>
+<span class="item">amd/rocm-release-notes/rocm-docs-amd-com-en-latest-about-transition-guide-therock-html</span>
+<span class="item">amd/rocm-release-notes/rocm-docs-amd-com-en-latest-sources-about-release-notes-md</span>
+<span class="item">anthropic/news/www-anthropic-com</span>
+<span class="item">anthropic/news/www-anthropic-com-claude-fable-and-mythos-5-2</span>
+<span class="item">anthropic/news/www-anthropic-com-claude-haiku-5-5</span>
+<span class="item">anthropic/news/www-anthropic-com-claude-opus-5-5</span>
+<span class="item">anthropic/news/www-anthropic-com-features-claude-on-mars</span>
+<span class="item">apple/developer/developer-apple-com-academies</span>
+<span class="item">apple/developer/developer-apple-com-accessories</span>
+<span class="item">apple/developer/developer-apple-com-account</span>
+<span class="item">apple/developer/developer-apple-com-account-ios-certificate</span>
+<span class="item">apple/developer/developer-apple-com-account-resources</span>
+<span class="item">apple/developer/developer-apple-com-apple-home</span>
+<span class="item">apple/developer/developer-apple-com-apple-intelligence</span>
+<span class="item">apple/newsroom-developer</span>
+<span class="item">apple/newsroom-developer/www-apple-com-ae-ar-newsroom</span>
+<span class="item">apple/newsroom-developer/www-apple-com-ae-newsroom</span>
+<span class="item">apple/newsroom-developer/www-apple-com-airtag</span>
+<span class="item">ascend/cann-document</span>
+<span class="item">ascend/cann-document/www-hiascend-com</span>
+<span class="item">ascend/cann-document/www-hiascend-com-activities</span>
+<span class="item">ascend/cann-document/www-hiascend-com-activities-news</span>
+<span class="item">ascend/cann-document/www-hiascend-com-cann</span>
+<span class="item">ascend/developer-home</span>
+<span class="item">ascend/developer-home/www-hiascend-com</span>
+<span class="item">ascend/developer-home/www-hiascend-com-activities</span>
+<span class="item">ascend/developer-home/www-hiascend-com-activities-news</span>
+<span class="item">ascend/developer-home/www-hiascend-com-cann</span>
+<span class="item">ascend/developer-home/www-hiascend-com-cn-developer-recommendation</span>
+<span class="item">google/gemini-api-changelog</span>
+<span class="item">google/gemini-api-changelog/ai-google-dev-docs-changelog-md</span>
+<span class="item">kunpeng/devkit-release-notes</span>
+<span class="item">nvidia/cuda</span>
+<span class="item">nvidia/cuda/docs-nvidia-com-cuda-cublas</span>
+<span class="item">nvidia/cuda/docs-nvidia-com-cuda-cublas-index-html</span>
+<span class="item">nvidia/cuda/docs-nvidia-com-cuda-cublas-patch-release-notes</span>
+<span class="item">nvidia/cuda/docs-nvidia-com-cuda-cuda-c-best-practices-guide-index-html</span>
+<span class="item">nvidia/cuda/docs-nvidia-com-cuda-cuda-gdb-index-html</span>
+<span class="item">nvidia/cuda/docs-nvidia-com-cuda-cuda-programming-guide-04-special-topics-programm</span>
+<span class="item">nvidia/cudnn</span>
+<span class="item">nvidia/cudnn/developer-nvidia-com-blog-accelerating-transformers-with-nvidia-cudnn-</span>
+<span class="item">nvidia/cudnn/developer-nvidia-com-cuda</span>
+<span class="item">nvidia/cudnn/developer-nvidia-com-cuda-cuda-x-libraries-cudnn</span>
+<span class="item">nvidia/developer/developer-nvidia-com-ai-apps-for-rtx-pcs</span>
+<span class="item">nvidia/developer/developer-nvidia-com-blog-develop-nvidia-optix-applications-faster-wit</span>
+<span class="item">nvidia/developer/developer-nvidia-com-blog-how-to-evaluate-autonomous-vehicle-behavior-</span>
+<span class="item">nvidia/developer/developer-nvidia-com-blog-solve-nccl-communication-issues-faster-with-</span>
+<span class="item">nvidia/nim</span>
+<span class="item">nvidia/nim/docs-nvidia-com-nim-nemo-retriever-text-reranking-latest-overview-html</span>
+<span class="item">openai/api-changelog/platform-openai-com</span>
+<span class="item">openai/api-changelog/platform-openai-com-ads</span>
+<span class="item">openai/api-changelog/platform-openai-com-ads-account-management</span>
+<span class="item">openai/api-changelog/platform-openai-com-ads-api-overview</span>
+<span class="item">openai/news/openai-com-about</span>
+<span class="item">openai/news/openai-com-api</span>
+<span class="item">qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-bolditalic-s-p-21fo3t-b2y</span>
+<span class="item">qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-bold-s-p-1o0x0-j-nw-m-otf</span>
+<span class="item">qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-mediumitalic-s-p-226ft-kd</span>
+<span class="item">qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-medium-s-p-27t1-1vppfrxl-</span>
+<span class="item">qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-regularitalic-s-p-1ccer-7</span>
+<span class="item">qualcomm/ai-hub/aihub-qualcomm-com-next-static-media-alfabet-regular-s-p-1-2oyfbuec26w</span>
+</div></details>
 </details>
 <details class="day">
 <summary>
@@ -161,9 +613,9 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>3 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
+<span class="item">Gemini API 更新日志</span>
 <span class="item">https://docs.anthropic.com/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
+<span class="item">OpenAI API 更新日志</span>
 </div></details>
 <details class="group">
 <summary>96 个页面无变化</summary>
@@ -642,11 +1094,11 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>5 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
+<span class="item">Gemini API 更新日志</span>
 <span class="item">https://docs.anthropic.com/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
+<span class="item">OpenAI API 更新日志</span>
 <span class="item">https://www.intel.cn/content/www/cn/zh/corporate-responsibility/corporate-responsibility.html</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html</span>
+<span class="item">Intel oneAPI 工具包</span>
 </div></details>
 <details class="group">
 <summary>66 个页面无变化</summary>
@@ -1170,11 +1622,11 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>5 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
+<span class="item">Gemini API 更新日志</span>
 <span class="item">https://developer.apple.com/account/</span>
 <span class="item">https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/</span>
 <span class="item">https://docs.anthropic.com/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
+<span class="item">OpenAI API 更新日志</span>
 </div></details>
 <details class="group">
 <summary>73 个页面无变化</summary>
@@ -1526,10 +1978,10 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <div class="items">
 <span class="item">https://ai.google.dev/prompts/new_chat?utm_source=pwa&amp;utm_medium=homescreen&amp;lfhs=2</span>
 <span class="item">https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/</span>
-<span class="item">https://docs.anthropic.com/en/release-notes/overview</span>
+<span class="item">Claude 平台发布说明</span>
 <span class="item">https://docs.nvidia.com/?f3=0000018b-8cb9-d77c-a19f-defb48070000&amp;s=0</span>
-<span class="item">https://openai.com/news/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
+<span class="item">OpenAI 新闻</span>
+<span class="item">OpenAI API 更新日志</span>
 <span class="item">https://rocm.docs.amd.com/</span>
 <span class="item">https://rocm.docs.amd.com/en/latest</span>
 </div></details>
@@ -2462,11 +2914,11 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>5 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
-<span class="item">https://developer.nvidia.com/</span>
+<span class="item">Gemini API 更新日志</span>
+<span class="item">NVIDIA 开发者门户</span>
 <span class="item">https://docs.anthropic.com/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html</span>
+<span class="item">OpenAI API 更新日志</span>
+<span class="item">Intel oneAPI 工具包</span>
 </div></details>
 <details class="group">
 <summary>70 个页面无变化</summary>
@@ -2830,8 +3282,8 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <span class="item">https://docs.anthropic.com/</span>
 <span class="item">https://docs.anthropic.com/docs/en/about-claude/api-credits-for-subscribers</span>
 <span class="item">https://docs.nvidia.com/cuda/cuda-gdb/index.html</span>
-<span class="item">https://docs.nvidia.com/nim/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
+<span class="item">NIM 推理微服务文档</span>
+<span class="item">OpenAI API 更新日志</span>
 <span class="item">https://www.amd.com/de/developer/resources/rocm-hub.html</span>
 </div></details>
 <details class="group">
@@ -2937,7 +3389,7 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>13 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://developer.nvidia.com/</span>
+<span class="item">NVIDIA 开发者门户</span>
 <span class="item">https://developer.nvidia.com/blog/accelerating-transformers-with-nvidia-cudnn-9/</span>
 <span class="item">https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/</span>
 <span class="item">https://developer.nvidia.com/blog/how-to-run-nvidia-cosmos-3-on-local-ai-devices-using-hugging-face-diffusers/</span>
@@ -2947,9 +3399,9 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <span class="item">https://developer.nvidia.com/blog/whats-new-for-game-developers-ai-animation-and-rtx-tools/</span>
 <span class="item">https://developer.nvidia.com/cuda</span>
 <span class="item">https://developer.nvidia.com/cuda/cuda-x-libraries/cudnn</span>
-<span class="item">https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html</span>
-<span class="item">https://docs.nvidia.com/llms.txt</span>
-<span class="item">https://docs.nvidia.com/nim/</span>
+<span class="item">CUDA Toolkit 发布说明</span>
+<span class="item">NVIDIA 文档总索引 llms.txt</span>
+<span class="item">NIM 推理微服务文档</span>
 </div></details>
 <details class="group">
 <summary>4 个页面无变化</summary>
@@ -3178,11 +3630,11 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>5 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
+<span class="item">Gemini API 更新日志</span>
 <span class="item">https://developer.nvidia.com/blog/faster-scientific-simulations-with-new-fp64-algorithms-in-nvidia-cublas/</span>
 <span class="item">https://docs.anthropic.com/</span>
 <span class="item">https://docs.anthropic.com/claude-for-microsoft-365</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
+<span class="item">OpenAI API 更新日志</span>
 </div></details>
 <details class="group">
 <summary>83 个页面无变化</summary>
@@ -3500,13 +3952,13 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>7 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
+<span class="item">Gemini API 更新日志</span>
 <span class="item">https://developer.nvidia.com/blog/faster-scientific-simulations-with-new-fp64-algorithms-in-nvidia-cublas/</span>
 <span class="item">https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/</span>
 <span class="item">https://developer.nvidia.com/blog/how-to-run-nvidia-cosmos-3-on-local-ai-devices-using-hugging-face-diffusers/</span>
 <span class="item">https://docs.anthropic.com/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html</span>
+<span class="item">OpenAI API 更新日志</span>
+<span class="item">Intel oneAPI 工具包</span>
 </div></details>
 <details class="group">
 <summary>77 个页面无变化</summary>
@@ -4003,11 +4455,11 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <div class="items">
 <span class="item">https://ai.google.dev/prompts/new_chat?utm_source=pwa&amp;utm_medium=homescreen&amp;lfhs=2</span>
 <span class="item">https://docs.anthropic.com/</span>
-<span class="item">https://platform.openai.com/docs/changelog</span>
-<span class="item">https://rocm.docs.amd.com/en/latest/about/release-notes.html</span>
+<span class="item">OpenAI API 更新日志</span>
+<span class="item">ROCm 发布说明</span>
 <span class="item">https://www.anthropic.com/claude-opus-5-5</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html</span>
+<span class="item">Intel oneAPI 总览页</span>
+<span class="item">Intel oneAPI 工具包</span>
 </div></details>
 <details class="group">
 <summary>95 个页面无变化</summary>
@@ -4233,7 +4685,7 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>1 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
+<span class="item">Gemini API 更新日志</span>
 </div></details>
 <details class="group">
 <summary>74 个页面无变化</summary>
@@ -4451,8 +4903,8 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <summary>3 个页面抓取失败</summary>
 <div class="items">
 <span class="item">https://ai.google.dev/prompts/new_chat?utm_source=pwa&amp;utm_medium=homescreen&amp;lfhs=2</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html</span>
+<span class="item">Intel oneAPI 总览页</span>
+<span class="item">Intel oneAPI 工具包</span>
 </div></details>
 <details class="group">
 <summary>66 个页面无变化</summary>
@@ -4692,7 +5144,7 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>2 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://ai.google.dev/gemini-api/docs/changelog</span>
+<span class="item">Gemini API 更新日志</span>
 <span class="item">https://docs.nvidia.com/</span>
 </div></details>
 <details class="group">
@@ -5593,7 +6045,7 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <div class="items">
 <span class="item">https://ai.google.dev/prompts/new_chat?utm_source=pwa&amp;utm_medium=homescreen&amp;lfhs=2</span>
 <span class="item">https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html</span>
+<span class="item">Intel oneAPI 总览页</span>
 </div></details>
 <details class="group">
 <summary>17 个页面无变化</summary>
@@ -5749,7 +6201,7 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <div class="items">
 <span class="item">https://ai.google.dev/prompts/new_chat?utm_source=pwa&amp;utm_medium=homescreen&amp;lfhs=2</span>
 <span class="item">https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html</span>
+<span class="item">Intel oneAPI 总览页</span>
 </div></details>
 <details class="group">
 <summary>70 个页面无变化</summary>
@@ -5923,13 +6375,13 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>7 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://aihub.qualcomm.com/</span>
-<span class="item">https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html</span>
-<span class="item">https://docs.nvidia.com/llms.txt</span>
-<span class="item">https://docs.nvidia.com/nim/</span>
-<span class="item">https://rocm.docs.amd.com/en/latest/about/release-notes.html</span>
-<span class="item">https://www.amd.com/en/developer/resources/rocm-hub.html</span>
-<span class="item">https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html</span>
+<span class="item">Qualcomm AI Hub</span>
+<span class="item">CUDA Toolkit 发布说明</span>
+<span class="item">NVIDIA 文档总索引 llms.txt</span>
+<span class="item">NIM 推理微服务文档</span>
+<span class="item">ROCm 发布说明</span>
+<span class="item">AMD ROCm 开发者中心</span>
+<span class="item">Intel oneAPI 总览页</span>
 </div></details>
 </details>
 <details class="day">
@@ -5995,7 +6447,7 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>3 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html</span>
+<span class="item">CUDA Toolkit 发布说明</span>
 <span class="item">https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md</span>
 <span class="item">https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html</span>
 </div></details>
@@ -6243,14 +6695,14 @@ footer{text-align:center;color:#9aa7b8;font-size:12px;padding:20px}
 <details class="group">
 <summary>5 个页面抓取失败</summary>
 <div class="items">
-<span class="item">https://developer.nvidia.com/</span>
-<span class="item">https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html</span>
+<span class="item">NVIDIA 开发者门户</span>
+<span class="item">CUDA Toolkit 发布说明</span>
 <span class="item">https://raw.githubusercontent.com/google-gemini/generative-ai-python/main/CHANGELOG.md</span>
-<span class="item">https://www.amd.com/en/developer/resources/rocm-hub.html</span>
+<span class="item">AMD ROCm 开发者中心</span>
 <span class="item">https://www.intel.cn/content/www/cn/zh/docs/onemkl/developer-reference-fortran/2025-1/overview.html</span>
 </div></details>
 </details>
 </div>
-<footer>生成时间: 2026-12-16 10:37:04</footer>
+<footer>生成时间: 2026-12-16 11:20:12</footer>
 </body>
 </html>
