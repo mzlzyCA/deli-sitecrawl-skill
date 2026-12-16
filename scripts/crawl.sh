@@ -25,7 +25,8 @@ PWSH=$(command -v pwsh 2>/dev/null || true)
 if [ -z "$PWSH" ]; then
     for c in /usr/local/bin/pwsh /opt/homebrew/bin/pwsh /usr/bin/pwsh \
              /snap/bin/pwsh /usr/local/microsoft/powershell/7/pwsh \
-             /opt/microsoft/powershell/7/pwsh; do
+             /opt/microsoft/powershell/7/pwsh \
+             "$HOME/.local/bin/pwsh" "$HOME/.local/share/powershell-7/pwsh"; do
         if [ -x "$c" ]; then PWSH="$c"; break; fi
     done
 fi
