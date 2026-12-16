@@ -1,15 +1,163 @@
 {
-  "_comment": "待爬取站点清单。本文件默认不预置任何厂商，完全由用户自行定制：往 sites 数组里添加你要追踪的厂商开发者门户（建议优先选官方 What's New / Release Notes / Changelog / News 页面作为种子 url）。字段说明（详见 SKILL.md「个性化定制」章节）：company=公司归类（一级子目录名，建议小写英文）；name=站点标识（二级子目录名，用英文/数字/连字符）；url=种子页地址；crawl（可选，默认 false）=true 时从种子页提取同域子页面链接逐页抓取；maxPages（可选，默认 6）=子页面抓取数量上限；scope（可选，默认 host）=子页面链接范围（host=同主域 / domain=同一级域名）；_note（可选）=备注，脚本忽略。改完后手动跑一次 crawl.ps1 验证可达性。",
-  "_example": [
+  "_comment": "10 家厂商开发者门户 What's New / Release Notes 站点配置。NVIDIA 配置 5 个子站重点追踪。crawl=true 时从种子页提取链接爬取子页面（scope=host 同主域 / scope=domain 同一级域名），maxPages 限制子页面数量。",
+  "sites": [
     {
-      "company": "example",
-      "name": "whats-new",
-      "url": "https://developer.example.com/whats-new",
-      "_note": "示例条目（脚本只读 sites 数组，_example 会被忽略）：复制到 sites 数组后替换成你的目标厂商页面",
+      "company": "nvidia",
+      "name": "developer",
+      "url": "https://developer.nvidia.com/",
+      "_note": "首页 Latest Releases + News 区块",
       "crawl": true,
-      "maxPages": 6,
-      "scope": "host"
+      "maxPages": 8
+    },
+    {
+      "company": "nvidia",
+      "name": "cudnn",
+      "url": "https://developer.nvidia.com/cudnn",
+      "_note": "NVIDIA cuDNN product page (避开 docs 站 308/连接关闭)",
+      "crawl": true,
+      "maxPages": 4
+    },
+    {
+      "company": "nvidia",
+      "name": "cuda",
+      "url": "https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html",
+      "_note": "CUDA Toolkit Release Notes",
+      "crawl": true,
+      "maxPages": 6
+    },
+    {
+      "company": "nvidia",
+      "name": "nim",
+      "url": "https://docs.nvidia.com/nim/",
+      "_note": "NIM 推理微服务文档站",
+      "crawl": true,
+      "maxPages": 5
+    },
+    {
+      "company": "nvidia",
+      "name": "llms-txt",
+      "url": "https://docs.nvidia.com/llms.txt",
+      "_note": "NVIDIA 全产品文档 MCP 总索引，新增产品可在此早发现（纯文本页无子链接可爬）"
+    },
+    {
+      "company": "amd",
+      "name": "rocm-hub",
+      "url": "https://www.amd.com/en/developer/resources/rocm-hub.html",
+      "_note": "ROCm Developer Hub What's New 区块",
+      "crawl": true,
+      "maxPages": 6
+    },
+    {
+      "company": "amd",
+      "name": "rocm-release-notes",
+      "url": "https://rocm.docs.amd.com/en/latest/about/release-notes.html",
+      "_note": "ROCm Core SDK Release Notes",
+      "crawl": true,
+      "maxPages": 5
+    },
+    {
+      "company": "qualcomm",
+      "name": "ai-hub",
+      "url": "https://aihub.qualcomm.com/",
+      "_note": "Qualcomm AI Hub 首页公告",
+      "crawl": true,
+      "maxPages": 6
+    },
+    {
+      "company": "intel",
+      "name": "oneapi-toolkit-rn",
+      "url": "https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/overview.html",
+      "_note": "Intel 中国 oneAPI 总览页（绕开 .com 站点对中国 IP 的 403）",
+      "crawl": true,
+      "maxPages": 5
+    },
+    {
+      "company": "intel",
+      "name": "oneapi-toolkits",
+      "url": "https://www.intel.cn/content/www/cn/zh/developer/tools/oneapi/toolkits.html",
+      "_note": "Intel 中国 oneAPI 工具包版本列表页（onemkl docs 路径 403，此页可访问且版本更新可见）",
+      "crawl": true,
+      "maxPages": 4
+    },
+    {
+      "company": "apple",
+      "name": "developer",
+      "url": "https://developer.apple.com/",
+      "_note": "Apple Developer 首页",
+      "crawl": true,
+      "maxPages": 8
+    },
+    {
+      "company": "apple",
+      "name": "newsroom-developer",
+      "url": "https://www.apple.com/newsroom/",
+      "_note": "Apple Newsroom（Press Release）",
+      "crawl": true,
+      "maxPages": 6
+    },
+    {
+      "company": "ascend",
+      "name": "developer-home",
+      "url": "https://www.hiascend.com/developer",
+      "_note": "昇腾社区开发者主页版本发布 + 技术热点",
+      "crawl": true,
+      "maxPages": 5
+    },
+    {
+      "company": "ascend",
+      "name": "cann-document",
+      "url": "https://www.hiascend.com/cann/document",
+      "_note": "CANN 文档关键特性",
+      "crawl": true,
+      "maxPages": 4
+    },
+    {
+      "company": "kunpeng",
+      "name": "devkit-release-notes",
+      "url": "https://www.hikunpeng.com/document/detail/zh/kunpengdevps/releasenotes/KunpengDevKitRelease_0079.html",
+      "_note": "鲲鹏 DevKit 更新说明",
+      "crawl": true,
+      "maxPages": 4
+    },
+    {
+      "company": "google",
+      "name": "gemini-api-changelog",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "_note": "Gemini API 官方 Changelog 页（原 generative-ai-python 仓库已废弃 404）",
+      "crawl": true,
+      "maxPages": 4
+    },
+    {
+      "company": "anthropic",
+      "name": "claude-release-notes",
+      "url": "https://docs.anthropic.com/en/release-notes/overview",
+      "_note": "Claude Platform 官方 Release Notes（docs.claude.com 在本网络不可达，docs.anthropic.com 同内容可访问）",
+      "crawl": true,
+      "maxPages": 4
+    },
+    {
+      "company": "anthropic",
+      "name": "news",
+      "url": "https://www.anthropic.com/news",
+      "_note": "Anthropic Newsroom（Claude 新模型发布公告）",
+      "crawl": true,
+      "maxPages": 5
+    },
+    {
+      "company": "openai",
+      "name": "api-changelog",
+      "url": "https://platform.openai.com/docs/changelog",
+      "_note": "OpenAI 平台官方 Changelog（模型/API 更新）",
+      "crawl": true,
+      "maxPages": 4
+    },
+    {
+      "company": "openai",
+      "name": "news",
+      "url": "https://openai.com/news/",
+      "_note": "OpenAI News（新模型与研究发布公告）",
+      "crawl": true,
+      "maxPages": 5
     }
-  ],
-  "sites": []
+  ]
 }
