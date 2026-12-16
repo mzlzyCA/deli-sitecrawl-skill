@@ -1,9 +1,9 @@
-# dev-site-crawler / uninstall-task.ps1
-# 卸载 Windows 任务计划：DevSiteCrawler-Daily
+# deli-sitecrawl-skill / uninstall-task.ps1
+# 卸载 Windows 任务计划：DeliSitecrawl-Daily
 # PowerShell 5 兼容
 
 param(
-    [string]$TaskName = "DevSiteCrawler-Daily"
+    [string]$TaskName = "DeliSitecrawl-Daily"
 )
 
 Write-Output "Removing task '$TaskName'..."

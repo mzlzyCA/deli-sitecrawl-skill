@@ -1,11 +1,11 @@
 ---
-name: "dev-site-crawler"
-description: "每日定时爬取用户自选厂商开发者门户的 What's New / Release Notes 内容（站点清单与分类标签零预置，全部由用户在 config 中自行定制）。Invoke when 用户要求定时抓取厂商开发者站点更新、查看爬取日志、新增/删除爬取站点、自定义看板分类标签、或维护站点配置。"
+name: "deli-sitecrawl-skill"
+description: "每日定时爬取用户自选生态社区门户的 What's New / Release Notes 内容（站点清单与分类标签零预置，全部由用户在 config 中自行定制）。Invoke when 用户要求定时抓取生态社区站点更新、查看爬取日志、新增/删除爬取站点、自定义看板分类标签、或维护站点配置。"
 ---
 
-# Dev Site Crawler
+# Deli Sitecrawl Skill
 
-每日定时爬取**用户自选**厂商开发者门户的 What's New 与 Release Notes 页面，做整页快照 + diff 比对 + 变更页面截图，把"有变化"的内容按日期归档。支持从种子页自动发现并爬取同域子页面。
+每日定时爬取**用户自选**生态社区门户的 What's New 与 Release Notes 页面，做整页快照 + diff 比对 + 变更页面截图，把"有变化"的内容按日期归档。支持从种子页自动发现并爬取同域子页面。
 
 本 skill 默认**零预置**：不内置任何厂商站点，也不锁死分类标签体系——两者全部外置于 `config/` 下，由用户按需增删（见下文[个性化定制](#个性化定制)）。
 
@@ -20,7 +20,7 @@ description: "每日定时爬取用户自选厂商开发者门户的 What's New 
 ## Architecture
 
 ```
-.trae/skills/dev-site-crawler/
+.trae/skills/deli-sitecrawl-skill/
 ├── SKILL.md                          # 本文件
 ├── config/
 │   ├── sites.json                    # 站点配置（公司、URL、提取规则）
@@ -133,8 +133,8 @@ dev-site-crawls/                       # 数据输出根目录（运行时自动
 改完配置跑一次即可生效，看板会即时反映新配置：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\crawl.ps1            # 新站点首跑（建基线）
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\build-dashboard.ps1  # 仅重建看板（验证标签改动）
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\crawl.ps1            # 新站点首跑（建基线）
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\build-dashboard.ps1  # 仅重建看板（验证标签改动）
 ```
 
 ## 站点配置
@@ -190,32 +190,32 @@ powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\b
 ### 手动跑一次
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\crawl.ps1
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\crawl.ps1
 ```
 
 ### 注册定时任务
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\install-task.ps1
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\install-task.ps1
 ```
 
 ### 卸载定时任务
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\uninstall-task.ps1
+powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\uninstall-task.ps1
 ```
 
 ### macOS / Linux
 
 ```sh
 # 手动跑一次（自动定位 pwsh，macOS 用 caffeinate / Linux 用 systemd-inhibit 防休眠）
-sh .trae/skills/dev-site-crawler/scripts/crawl.sh
+sh .trae/skills/deli-sitecrawl-skill/scripts/crawl.sh
 
 # 注册定时任务（macOS: LaunchAgent / Linux: crontab，默认 02:00，可传参改时间）
-sh .trae/skills/dev-site-crawler/scripts/install-task.sh        # 或: install-task.sh 03:30
+sh .trae/skills/deli-sitecrawl-skill/scripts/install-task.sh        # 或: install-task.sh 03:30
 
 # 卸载定时任务
-sh .trae/skills/dev-site-crawler/scripts/uninstall-task.sh
+sh .trae/skills/deli-sitecrawl-skill/scripts/uninstall-task.sh
 ```
 
 前置条件：安装 PowerShell 7 —— macOS `brew install --cask powershell`；Linux 参考 https://aka.ms/powershell（apt / dnf / snap / tar.gz）。
@@ -223,7 +223,7 @@ sh .trae/skills/dev-site-crawler/scripts/uninstall-task.sh
 ### 查看任务状态
 
 ```powershell
-schtasks /query /tn "DevSiteCrawler-Daily" /v /fo list
+schtasks /query /tn "DeliSitecrawl-Daily" /v /fo list
 ```
 
 ## Output Format
@@ -325,7 +325,7 @@ schtasks /query /tn "DevSiteCrawler-Daily" /v /fo list
   - `zhRules`：英文标题行 → 中文的有序翻译规则（动词短语前置翻译，专有名词保留）
   - `companyNames` / 标签文案 / 今日要点标题等
   - 新增站点或发现翻译不理想时，直接往对应规则表追加条目即可（靠前的规则优先）
-- 手动重建：`powershell -ExecutionPolicy Bypass -File .trae\skills\dev-site-crawler\scripts\build-dashboard.ps1`
+- 手动重建：`powershell -ExecutionPolicy Bypass -File .trae\skills\deli-sitecrawl-skill\scripts\build-dashboard.ps1`
 
 ### 月度洞察页 `insights.html`（全中文）
 

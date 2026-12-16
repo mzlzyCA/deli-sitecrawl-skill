@@ -1,4 +1,4 @@
-# dev-site-crawler / install-task.ps1
+# deli-sitecrawl-skill / install-task.ps1
 # Register Windows scheduled task: daily 02:00 crawl.ps1
 # PowerShell 5 compatible (ASCII-only, no backtick continuations)
 #
@@ -12,7 +12,7 @@
 #   DontStopIfGoingOnBatteries - do not interrupt when switching to battery
 
 param(
-    [string]$TaskName = "DevSiteCrawler-Daily",
+    [string]$TaskName = "DeliSitecrawl-Daily",
     [string]$ExecuteTime = "02:00"
 )
 
