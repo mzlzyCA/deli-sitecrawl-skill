@@ -25,7 +25,8 @@ PWSH=$(command -v pwsh 2>/dev/null || true)
 if [ -z "$PWSH" ]; then
     for c in /usr/local/bin/pwsh /opt/homebrew/bin/pwsh /usr/bin/pwsh \
              /snap/bin/pwsh /usr/local/microsoft/powershell/7/pwsh \
-             /opt/microsoft/powershell/7/pwsh; do
+             /opt/microsoft/powershell/7/pwsh \
+             "$HOME/.local/bin/pwsh" "$HOME/.local/share/powershell-7/pwsh"; do
         if [ -x "$c" ]; then PWSH="$c"; break; fi
     done
 fi
@@ -39,7 +40,8 @@ fi
 OS=$(uname -s)
 if [ "$OS" = "Darwin" ] && command -v caffeinate >/dev/null 2>&1; then
     exec caffeinate -is "$PWSH" -NoProfile -File "$CRAWL_PS1"
-elif [ "$OS" = "Linux" ] && command -v systemd-inhibit >/dev/null 2>&1; then
+elif [ "$OS" = "Linux" ] && command -v systemd-inhibit >/dev/null 2>&1 \
+        && systemd-inhibit --what=sleep --why "probe" true >/dev/null 2>&1; then
     exec systemd-inhibit --what=sleep --why "deli-sitecrawl-skill daily crawl" \
         "$PWSH" -NoProfile -File "$CRAWL_PS1"
 else
