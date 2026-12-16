@@ -39,7 +39,8 @@ fi
 OS=$(uname -s)
 if [ "$OS" = "Darwin" ] && command -v caffeinate >/dev/null 2>&1; then
     exec caffeinate -is "$PWSH" -NoProfile -File "$CRAWL_PS1"
-elif [ "$OS" = "Linux" ] && command -v systemd-inhibit >/dev/null 2>&1; then
+elif [ "$OS" = "Linux" ] && command -v systemd-inhibit >/dev/null 2>&1 \
+        && systemd-inhibit --what=sleep --why "probe" true >/dev/null 2>&1; then
     exec systemd-inhibit --what=sleep --why "dev-site-crawler daily crawl" \
         "$PWSH" -NoProfile -File "$CRAWL_PS1"
 else
